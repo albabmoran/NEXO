@@ -1,0 +1,2424 @@
+{
+  "meta": {
+    "name": "NEXO — Herramienta de apoyo al análisis OSINT en criminología",
+    "codename": "NEXO",
+    "version": "1.1.0",
+    "specDate": "2026-12-03",
+    "updatedAt": "2026-12-03",
+    "language": "es",
+    "author": "Alba Ben-Amed Morán",
+    "tutor": "Francisco José López Rodríguez",
+    "institution": "Facultad de Ciencias Humanas y Sociales",
+    "city": "Madrid",
+    "academicYear": "2026/2027",
+    "thesisTitle": "Fuentes abiertas aplicadas a la investigación criminológica: diseño y desarrollo de un prototipo para la estructuración y análisis de información OSINT",
+    "startDate": "2026-12-03",
+    "deadline": "2027-02-15",
+    "documentType": "TFG (Trabajo Fin de Grado) · Grado en Criminología",
+    "description": "Especificación legible por máquinas para que un agente de código pueda implementar el proyecto sin leer toda la documentación."
+  },
+  "agentInstructions": {
+    "sourceOfTruth": "Este JSON manda sobre detalles de implementación. La carpeta docs/ amplía el contexto.",
+    "goal": "Implementar una aplicación web full-stack de análisis OSINT para criminología, por fases, respetando el alcance y el modelo de datos.",
+    "priorityOrder": [
+      "must",
+      "should",
+      "could"
+    ],
+    "rules": [
+      "No implementar nada listado en scope.outOfScope.",
+      "El prototipo no verifica fuentes ni infiere vínculos ocultos: organiza y visualiza datos ya incorporados.",
+      "No crear relaciones ni conclusiones automáticas con IA: la IA solo sugiere y el humano valida.",
+      "Un vínculo documentado es un indicio, no una prueba de delito ni de responsabilidad penal.",
+      "El backend FastAPI es el dueño de la lógica de negocio; el frontend no decide permisos.",
+      "Toda consulta a recursos de un caso debe verificar la propiedad del usuario autenticado.",
+      "Usar async/await de extremo a extremo en el backend (asyncpg + SQLAlchemy async).",
+      "Validar entradas con Pydantic; no usar assert para validar datos de usuario.",
+      "Contraseñas con Argon2id; sesiones con JWT access + refresh.",
+      "Todo el sistema debe levantarse con docker compose up --build.",
+      "Si una funcionalidad no se puede completar, degradar de forma elegante y documentarlo."
+    ],
+    "definitionOfDone": [
+      "Cumple los criterios de aceptación.",
+      "Tiene test del camino feliz y de un error.",
+      "Pasa lint y build.",
+      "Funciona en docker compose desde limpio.",
+      "La UI cubre estados de carga, error y vacío.",
+      "Está documentado y commiteado en main.",
+      "No introduce secretos ni logs de depuración."
+    ]
+  },
+  "project": {
+    "title": "Herramienta de apoyo al análisis OSINT en criminología",
+    "thesisTitle": "Fuentes abiertas aplicadas a la investigación criminológica: diseño y desarrollo de un prototipo para la estructuración y análisis de información OSINT",
+    "oneLiner": "Aplicación web para estructurar, explorar y visualizar información de fuentes abiertas (OSINT) aplicada a la criminología.",
+    "purpose": "Apoyar el análisis del criminólogo una vez recopilados los datos, no automatizar la búsqueda.",
+    "problem": "Los datos OSINT están dispersos y sin relaciones visibles, se pierde la procedencia y es difícil analizar la evolución temporal.",
+    "solution": "Modelar entidades y relaciones con dirección e intensidad, visualizarlas en grafo y línea temporal, conservar fuente/contexto y exportar un informe PDF, con sugerencias RAG revisadas por humanos.",
+    "valueProposition": "Si el criminólogo ve entidades, relaciones, dirección, intensidad, tiempo y origen en un mismo sitio, su análisis gana profundidad, velocidad y rigor.",
+    "keyConcepts": [
+      "entidad",
+      "relación",
+      "direccionalidad",
+      "intensidad",
+      "procedencia",
+      "evidencia",
+      "grafo",
+      "línea temporal",
+      "análisis de vínculos",
+      "RAG",
+      "human-in-the-loop"
+    ],
+    "language": "es",
+    "targetPlatform": "web"
+  },
+  "academic": {
+    "degree": "Grado en Criminología",
+    "faculty": "Facultad de Ciencias Humanas y Sociales",
+    "city": "Madrid",
+    "academicYear": "2026/2027",
+    "type": "TFG",
+    "researchQuestion": "¿Cómo estructurar y representar la información procedente de fuentes abiertas para apoyar el análisis criminológico mediante un prototipo que integre entidades, relaciones, fuentes y dimensión temporal?",
+    "methodology": [
+      "Revisión bibliográfica y criterios de búsqueda",
+      "Revisión y comparación de herramientas (Maltego, SpiderFoot, Linkurious)",
+      "Diseño y desarrollo del modelo y del prototipo",
+      "Aplicación a un caso ficticio y procedimiento de análisis"
+    ],
+    "memoryStructure": [
+      {
+        "chapter": "Resumen / Abstract",
+        "pages": 4
+      },
+      {
+        "chapter": "Introducción",
+        "pages": 2.5
+      },
+      {
+        "chapter": "Estado de la cuestión y marco teórico",
+        "pages": 8,
+        "sections": [
+          "Fuentes abiertas e inteligencia (OSINT)",
+          "Aplicación de fuentes abiertas a la investigación criminal",
+          "Retos del uso de información de fuentes abiertas",
+          "Análisis de vínculos y representación de la información",
+          "Herramientas existentes",
+          "Consideraciones éticas y legales",
+          "Síntesis y fundamentos de la propuesta"
+        ]
+      },
+      {
+        "chapter": "Metodología",
+        "pages": 2.5,
+        "sections": [
+          "Diseño general y enfoque",
+          "Revisión bibliográfica y criterios de búsqueda",
+          "Revisión y comparación de herramientas",
+          "Diseño y desarrollo del modelo y prototipo",
+          "Caso ficticio y procedimiento de análisis"
+        ]
+      },
+      {
+        "chapter": "Propuesta de modelo de estructuración y representación",
+        "pages": 6,
+        "sections": [
+          "Requisitos y principios",
+          "Modelo de información",
+          "Entidades",
+          "Relaciones",
+          "Fuentes, evidencias y trazabilidad",
+          "Dimensión temporal",
+          "Representación de relaciones mediante grafos",
+          "Flujo de trabajo propuesto"
+        ]
+      },
+      {
+        "chapter": "Desarrollo del prototipo",
+        "pages": 4,
+        "sections": [
+          "Requisitos funcionales",
+          "Arquitectura y tecnología",
+          "Gestión de entidades y relaciones",
+          "Gestión de fuentes y evidencias",
+          "Línea temporal",
+          "Representación gráfica"
+        ]
+      },
+      {
+        "chapter": "Aplicación del prototipo a un caso ficticio",
+        "pages": 2.5,
+        "sections": [
+          "Descripción del caso",
+          "Información disponible",
+          "Incorporación de la información al prototipo",
+          "Representación temporal",
+          "Representación gráfica",
+          "Exploración y análisis"
+        ]
+      },
+      {
+        "chapter": "Discusión",
+        "pages": 2,
+        "sections": [
+          "Respuesta a los objetivos",
+          "Relación de los resultados con la bibliografía",
+          "Aportaciones del modelo y del prototipo",
+          "Limitaciones e implicaciones"
+        ]
+      },
+      {
+        "chapter": "Conclusiones",
+        "pages": 2,
+        "sections": [
+          "Síntesis de los principales hallazgos",
+          "Respuesta global a la pregunta de investigación",
+          "Líneas futuras de investigación y desarrollo"
+        ]
+      },
+      {
+        "chapter": "Referencias",
+        "pages": null
+      },
+      {
+        "chapter": "Anexos",
+        "pages": null
+      }
+    ],
+    "caseStudy": {
+      "required": true,
+      "description": "Aplicar el prototipo a un caso ficticio verosímil y anonimizado, documentando la incorporación de datos, la representación temporal y gráfica y el análisis realizado.",
+      "elements": [
+        "Descripción del caso",
+        "Información disponible y criterios de selección",
+        "Incorporación al prototipo (entidades, relaciones, fuentes)",
+        "Representación temporal (timeline)",
+        "Representación gráfica (grafo con leyenda, dirección e intensidad)",
+        "Exploración y análisis (nodos centrales, intermediarios, evolución, límites)"
+      ],
+      "dataVolume": "10–15 entidades, 12–20 relaciones, 4–6 fuentes, 5–8 eventos",
+      "rules": [
+        "Datos ficticios y anonimizados; nada de personas reales.",
+        "Declarar que un vínculo no implica delito.",
+        "Documentar limitaciones: datos incompletos, fuentes no verificadas automáticamente, interpretación humana."
+      ]
+    }
+  },
+  "research": {
+    "theoreticalFramework": {
+      "osint": "Obtención y análisis de datos de acceso público para generar conocimiento útil; un dato público no es inteligencia por sí mismo.",
+      "informationVsIntelligence": "La información es la materia prima; la inteligencia es el resultado de evaluarla y contextualizarla (Atkin, 2011).",
+      "intelligenceCycle": [
+        "dirección/planificación",
+        "obtención",
+        "evaluación/organización",
+        "análisis",
+        "difusión"
+      ],
+      "challenges": [
+        "volumen y heterogeneidad",
+        "fiabilidad",
+        "contextualización",
+        "trazabilidad",
+        "volatilidad digital",
+        "sesgo de confirmación"
+      ],
+      "linkAnalysis": {
+        "definition": "Técnica de inteligencia criminal que representa gráficamente relaciones entre entidades para detectar asociaciones y estructuras.",
+        "components": [
+          "entidades",
+          "relaciones",
+          "direccionalidad",
+          "intensidad"
+        ],
+        "limits": [
+          "un enlace no implica delito ni responsabilidad",
+          "el grafo refleja solo lo incorporado",
+          "no sustituye el juicio del analista",
+          "el tiempo es crítico"
+        ],
+        "references": [
+          "Atkin (2011)",
+          "Harper & Harris (1975)",
+          "Berlusconi et al. (2016)"
+        ]
+      }
+    },
+    "toolsComparison": [
+      {
+        "name": "Maltego",
+        "focus": "OSINT + link analysis",
+        "strengths": [
+          "entidades tipadas",
+          "grafos",
+          "transforms",
+          "gestión de casos"
+        ],
+        "limits": [
+          "comercial",
+          "funciones avanzadas de pago",
+          "curva de aprendizaje alta"
+        ],
+        "referenceForNexo": "Exploración visual de conexiones y entidades tipadas."
+      },
+      {
+        "name": "SpiderFoot",
+        "focus": "Automatización OSINT",
+        "strengths": [
+          "módulos",
+          "correlación",
+          "exportación CSV/JSON/GEXF",
+          "open source"
+        ],
+        "limits": [
+          "orientado a ciberseguridad/infraestructura",
+          "no análisis criminológico"
+        ],
+        "referenceForNexo": "Exportación e interoperabilidad (no la automatización)."
+      },
+      {
+        "name": "Linkurious",
+        "focus": "Visualización de grafos sobre bases orientadas a grafos",
+        "strengths": [
+          "filtrado avanzado",
+          "detección de patrones",
+          "colaboración",
+          "Neo4j"
+        ],
+        "limits": [
+          "requiere datos ya estructurados",
+          "comercial"
+        ],
+        "referenceForNexo": "Exploración visual y filtrado sobre datos estructurados."
+      }
+    ],
+    "legalFramework": [
+      {
+        "name": "Berkeley Protocol",
+        "reference": "OHCHR & Human Rights Center (2022)",
+        "relevance": "Dignidad, minimización, prevención de daños, preservación de metadatos."
+      },
+      {
+        "name": "RGPD",
+        "reference": "Reglamento (UE) 2016/679",
+        "relevance": "Licitud, transparencia, finalidad, minimización y exactitud."
+      },
+      {
+        "name": "LOPDGDD",
+        "reference": "Ley Orgánica 3/2018",
+        "relevance": "Desarrollo del RGPD en España; datos especiales y condenas."
+      },
+      {
+        "name": "LO 7/2021",
+        "reference": "Ley Orgánica 7/2021",
+        "relevance": "Tratamiento por autoridades competentes con fines penales."
+      },
+      {
+        "name": "Ley 5/2014",
+        "reference": "Ley de Seguridad Privada",
+        "relevance": "Límites de la investigación privada; proporcionalidad y necesidad."
+      }
+    ],
+    "bibliography": [
+      "Atkin, P. (2011). Criminal intelligence manual for analysts. UNODC.",
+      "Berlusconi, G., Calderoni, F., Parolini, N., Verani, M., & Piccardi, C. (2016). Link analysis for criminal networks.",
+      "Harper, W. R., & Harris, D. H. (1975). The analysis of criminal intelligence.",
+      "Khan, S., & Wallom, D. (2022). Data provenance and open-source intelligence.",
+      "OHCHR & Human Rights Center. (2022). Berkeley Protocol on Digital Open Source Investigations.",
+      "OSCE. (2017). Criminal intelligence: A manual for practitioners.",
+      "Sampson, F. (2016). Digital open source investigations and criminal justice.",
+      "Trottier, D. (2015). Social media as surveillance.",
+      "Van Puyvelde, S., & Tabárez Rienzi, F. (2025). Open-source intelligence: Challenges and opportunities.",
+      "Yadav, S. et al. (2023). Open source intelligence: A review.",
+      "Maltego. (s. f.). Maltego documentation.",
+      "SpiderFoot. (s. f.). SpiderFoot documentation.",
+      "Linkurious. (s. f.). Linkurious documentation."
+    ]
+  },
+  "personas": [
+    {
+      "id": "P-01",
+      "name": "Criminólogo/a (usuario principal)",
+      "description": "Analista que incorpora y explora datos de un caso.",
+      "needs": [
+        "Organizar datos",
+        "Ver relaciones",
+        "Justificar conclusiones",
+        "Exportar informes"
+      ]
+    },
+    {
+      "id": "P-02",
+      "name": "Investigador/a o docente (usuario secundario)",
+      "description": "Revisa o evalúa un caso.",
+      "needs": [
+        "Consultar el análisis",
+        "Ver trazabilidad"
+      ]
+    },
+    {
+      "id": "P-03",
+      "name": "Administrador (opcional)",
+      "description": "Gestiona usuarios y configuración.",
+      "needs": [
+        "Control y mantenimiento"
+      ]
+    }
+  ],
+  "objectives": {
+    "general": "Diseñar y desarrollar una aplicación web que permita modelar, consultar, explorar y exportar información OSINT estructurada como una red de entidades y relaciones con contexto y dimensión temporal.",
+    "specific": [
+      {
+        "id": "OE-1",
+        "text": "Definir un modelo de datos con entidades, relaciones, direccionalidad, intensidad, fuentes y eventos."
+      },
+      {
+        "id": "OE-2",
+        "text": "Implementar una API segura para gestionar casos, entidades, relaciones y fuentes."
+      },
+      {
+        "id": "OE-3",
+        "text": "Construir una interfaz para crear y editar el modelo sin fricción."
+      },
+      {
+        "id": "OE-4",
+        "text": "Visualizar el caso como grafo interactivo con tipo, dirección e intensidad."
+      },
+      {
+        "id": "OE-5",
+        "text": "Visualizar la dimensión temporal mediante línea de tiempo."
+      },
+      {
+        "id": "OE-6",
+        "text": "Mantener trazabilidad de fuente y contexto."
+      },
+      {
+        "id": "OE-7",
+        "text": "Generar un informe PDF del análisis."
+      },
+      {
+        "id": "OE-8",
+        "text": "Integrar un asistente RAG que sugiera relaciones con revisión humana."
+      },
+      {
+        "id": "OE-9",
+        "text": "Empaquetar todo con Docker Compose."
+      },
+      {
+        "id": "OE-10",
+        "text": "Documentar el sistema (memoria, manual, API y docs técnicas)."
+      }
+    ]
+  },
+  "scope": {
+    "inScope": {
+      "must": [
+        "Autenticación (registro, login, sesión)",
+        "CRUD de casos/investigaciones",
+        "CRUD de entidades tipadas con atributos y fuente",
+        "CRUD de relaciones con tipo, dirección e intensidad",
+        "CRUD de fuentes/procedencia y contexto",
+        "Grafo interactivo con filtros y búsqueda",
+        "Línea temporal de eventos",
+        "Exportación a PDF",
+        "Despliegue local con Docker Compose",
+        "Validación del prototipo con un caso ficticio documentado"
+      ],
+      "should": [
+        "Sugerencias RAG opcionales con aceptar/editar/rechazar (el núcleo no depende de ellas)",
+        "Búsqueda global y filtros avanzados",
+        "Métricas básicas del grafo",
+        "Historial de cambios / auditoría",
+        "Importación/exportación CSV o JSON",
+        "Modo oscuro y accesibilidad",
+        "Preservación de evidencia digital (URL archivada, hash, fecha de captura)"
+      ],
+      "could": [
+        "Caché con Redis",
+        "Varios layouts de grafo y vistas guardadas",
+        "Colaboración multiusuario por caso",
+        "Etiquetas y adjuntos"
+      ]
+    },
+    "outOfScope": [
+      "Búsqueda o scraping automatizado de Internet",
+      "Verificación automática de la veracidad de las fuentes",
+      "Inferencia de vínculos ocultos o de responsabilidad penal",
+      "Ser una herramienta OSINT profesional o competir con Maltego/SpiderFoot/Linkurious",
+      "Perfilado automático de personas o scoring de peligrosidad",
+      "Vigilancia, monitorización o geolocalización en tiempo real",
+      "Colaboración en tiempo real (websockets)",
+      "App móvil nativa",
+      "Entrenamiento de modelos de IA propios"
+    ]
+  },
+  "requirements": {
+    "functional": [
+      {
+        "id": "FR-01",
+        "title": "Registro",
+        "description": "Registro con email y contraseña.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-02",
+        "title": "Sesión",
+        "description": "Inicio y cierre de sesión seguros.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-03",
+        "title": "Casos",
+        "description": "Crear, listar, abrir, editar y eliminar casos.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-04",
+        "title": "Entidades",
+        "description": "Crear, editar y eliminar entidades con tipo y atributos.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-05",
+        "title": "Relaciones",
+        "description": "Crear, editar y eliminar relaciones entre entidades.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-06",
+        "title": "Dirección e intensidad",
+        "description": "Toda relación define dirección (unidireccional/bidireccional) e intensidad (1-5).",
+        "priority": "must"
+      },
+      {
+        "id": "FR-07",
+        "title": "Fuentes",
+        "description": "Registrar fuentes con nombre, URL, tipo, fiabilidad, fecha de acceso y notas.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-08",
+        "title": "Trazabilidad",
+        "description": "Vincular entidades y relaciones a una o varias fuentes y a un contexto.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-09",
+        "title": "Grafo",
+        "description": "Mostrar el caso como grafo interactivo.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-10",
+        "title": "Codificación visual",
+        "description": "El grafo codifica tipo de entidad, dirección e intensidad.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-11",
+        "title": "Filtros y búsqueda",
+        "description": "Filtrar y buscar nodos/relaciones en el grafo.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-12",
+        "title": "Línea temporal",
+        "description": "Mostrar una línea temporal de eventos del caso.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-13",
+        "title": "PDF",
+        "description": "Exportar un informe PDF del análisis.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-14",
+        "title": "Contexto para RAG",
+        "description": "Subir documentos/texto de contexto. (opcional)",
+        "priority": "should"
+      },
+      {
+        "id": "FR-15",
+        "title": "Sugerencias",
+        "description": "Generar sugerencias de relaciones con justificación y confianza. (opcional)",
+        "priority": "should"
+      },
+      {
+        "id": "FR-16",
+        "title": "Revisión humana",
+        "description": "Aceptar, editar o rechazar cada sugerencia. (opcional)",
+        "priority": "should"
+      },
+      {
+        "id": "FR-17",
+        "title": "Auditoría temporal",
+        "description": "Registrar fecha de creación/actualización de los datos.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-18",
+        "title": "Búsqueda global",
+        "description": "Buscar entidades, relaciones y fuentes en el caso.",
+        "priority": "should"
+      },
+      {
+        "id": "FR-19",
+        "title": "Métricas del grafo",
+        "description": "Ofrecer métricas básicas (grado, centralidad, número de conexiones).",
+        "priority": "should"
+      },
+      {
+        "id": "FR-20",
+        "title": "Historial",
+        "description": "Mantener historial de cambios por caso.",
+        "priority": "should"
+      },
+      {
+        "id": "FR-21",
+        "title": "Import/Export",
+        "description": "Importar/exportar datos en CSV/JSON.",
+        "priority": "could"
+      },
+      {
+        "id": "FR-22",
+        "title": "Vistas de grafo",
+        "description": "Soportar varios layouts y vistas guardadas.",
+        "priority": "could"
+      },
+      {
+        "id": "FR-23",
+        "title": "Caso ficticio",
+        "description": "Aplicar el prototipo a un caso ficticio verosímil y documentar la incorporación, representación y análisis.",
+        "priority": "must"
+      },
+      {
+        "id": "FR-24",
+        "title": "Preservación de evidencia",
+        "description": "Registrar URL archivada, hash y fecha de captura de las fuentes cuando proceda.",
+        "priority": "should"
+      },
+      {
+        "id": "FR-25",
+        "title": "Vigencia temporal del vínculo",
+        "description": "Permitir indicar el periodo de actividad de una relación (desde/hasta).",
+        "priority": "should"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "category": "usabilidad",
+        "description": "Un usuario nuevo crea un caso con 5 entidades y 4 relaciones en menos de 10 minutos sin manual.",
+        "metric": "< 10 min"
+      },
+      {
+        "id": "NFR-02",
+        "category": "rendimiento",
+        "description": "Grafo con 200 nodos y 500 aristas interactúa a 30 fps o más.",
+        "metric": ">= 30 fps"
+      },
+      {
+        "id": "NFR-03",
+        "category": "seguridad",
+        "description": "Argon2id, JWT con expiración, HTTPS en producción y sin secretos en el repo.",
+        "metric": "0 secretos en Git"
+      },
+      {
+        "id": "NFR-04",
+        "category": "privacidad",
+        "description": "Los datos no salen del entorno local salvo configuración explícita de un LLM externo.",
+        "metric": "modelo local por defecto"
+      },
+      {
+        "id": "NFR-05",
+        "category": "mantenibilidad",
+        "description": "Estructura por capas, linting, tipado y tests en flujos críticos.",
+        "metric": "lint y tests verdes"
+      },
+      {
+        "id": "NFR-06",
+        "category": "portabilidad",
+        "description": "docker compose up levanta el sistema completo en una máquina limpia.",
+        "metric": "1 comando"
+      },
+      {
+        "id": "NFR-07",
+        "category": "escalabilidad",
+        "description": "API asíncrona y stateless; el estado vive en PostgreSQL.",
+        "metric": "sin estado en memoria"
+      },
+      {
+        "id": "NFR-08",
+        "category": "accesibilidad",
+        "description": "Contraste, navegación por teclado y textos alternativos (WCAG AA básico).",
+        "metric": "foco visible y contraste"
+      },
+      {
+        "id": "NFR-09",
+        "category": "trazabilidad",
+        "description": "Todo dato relevante enlaza con su fuente y contexto.",
+        "metric": "100% de entidades/relaciones con fuente opcional"
+      },
+      {
+        "id": "NFR-10",
+        "category": "documentación",
+        "description": "API en /docs (OpenAPI), README y carpeta docs/.",
+        "metric": "documentación completa"
+      }
+    ]
+  },
+  "userStories": [
+    {
+      "id": "HU-01",
+      "role": "criminólogo",
+      "want": "crear una cuenta e iniciar sesión",
+      "soThat": "mis casos sean privados",
+      "acceptance": [
+        "Email no registrado + contraseña válida => usuario creado y puede iniciar sesión.",
+        "Email registrado => error claro.",
+        "Credenciales incorrectas => 401 sin revelar si el email existe.",
+        "Cerrar sesión => el refresh token deja de ser válido."
+      ]
+    },
+    {
+      "id": "HU-02",
+      "role": "criminólogo",
+      "want": "crear un caso y añadir entidades",
+      "soThat": "empezar a estructurar la información",
+      "acceptance": [
+        "Caso creado => aparece solo en el listado del propietario.",
+        "Entidad con tipo y nombre => aparece en la lista y en el grafo."
+      ]
+    },
+    {
+      "id": "HU-03",
+      "role": "criminólogo",
+      "want": "relacionar dos entidades con dirección e intensidad",
+      "soThat": "reflejar la fuerza y el sentido del vínculo",
+      "acceptance": [
+        "Relación unidireccional intensidad 4 => flecha en un sentido y grosor acorde.",
+        "Relación bidireccional => representación de doble sentido.",
+        "Entidades de casos distintos => rechazado.",
+        "Intensidad fuera de 1-5 => rechazado.",
+        "Autorrelación => rechazada."
+      ]
+    },
+    {
+      "id": "HU-04",
+      "role": "criminólogo",
+      "want": "ver el caso como grafo",
+      "soThat": "detectar patrones y conexiones",
+      "acceptance": [
+        "Nodos y aristas diferenciados por tipo, dirección e intensidad.",
+        "Filtro por tipo => solo se muestran/resaltan los correspondientes."
+      ]
+    },
+    {
+      "id": "HU-05",
+      "role": "criminólogo",
+      "want": "ver los eventos en el tiempo",
+      "soThat": "entender la evolución del caso",
+      "acceptance": [
+        "Eventos ordenados cronológicamente.",
+        "Seleccionar evento => detalle y fuente."
+      ]
+    },
+    {
+      "id": "HU-06",
+      "role": "criminólogo",
+      "want": "ver de qué fuente sale cada dato",
+      "soThat": "justificar el análisis",
+      "acceptance": [
+        "Seleccionar nodo o arista => fuente, URL, fiabilidad, contexto y fecha."
+      ]
+    },
+    {
+      "id": "HU-07",
+      "role": "criminólogo",
+      "want": "recibir sugerencias de relaciones basadas en el contexto",
+      "soThat": "no pasar por alto conexiones",
+      "acceptance": [
+        "Con documentos de contexto => propuestas con justificación y confianza.",
+        "Aceptar => se crea la relación previa confirmación.",
+        "Rechazar => no se crea nada y queda registrada la decisión."
+      ],
+      "optional": true
+    },
+    {
+      "id": "HU-08",
+      "role": "criminólogo",
+      "want": "descargar un PDF",
+      "soThat": "compartir o entregar el análisis",
+      "acceptance": [
+        "PDF con portada, resumen, grafo, línea temporal y fichas con fuentes."
+      ]
+    }
+  ],
+  "useCases": [
+    {
+      "id": "CU-01",
+      "name": "Autenticarse",
+      "result": "Acceso seguro al espacio de trabajo."
+    },
+    {
+      "id": "CU-02",
+      "name": "Gestionar caso",
+      "result": "Contenedor de todo el análisis."
+    },
+    {
+      "id": "CU-03",
+      "name": "Gestionar entidades",
+      "result": "Nodos con tipo, atributos y fuente."
+    },
+    {
+      "id": "CU-04",
+      "name": "Gestionar relaciones",
+      "result": "Aristas con dirección, intensidad y fuente."
+    },
+    {
+      "id": "CU-05",
+      "name": "Gestionar fuentes/contexto",
+      "result": "Trazabilidad del dato."
+    },
+    {
+      "id": "CU-06",
+      "name": "Explorar el grafo",
+      "result": "Comprensión visual de la red."
+    },
+    {
+      "id": "CU-07",
+      "name": "Explorar la línea temporal",
+      "result": "Comprensión de la evolución."
+    },
+    {
+      "id": "CU-08",
+      "name": "Pedir y revisar sugerencias",
+      "result": "Relaciones propuestas por RAG y validadas."
+    },
+    {
+      "id": "CU-09",
+      "name": "Exportar informe",
+      "result": "PDF con grafo, timeline y fichas."
+    }
+  ],
+  "dataModel": {
+    "principles": [
+      "Todo pertenece a un caso (case_id) para aislar permisos.",
+      "Procedencia de primera clase (fuentes y contexto).",
+      "Dirección e intensidad semánticas y validadas.",
+      "IDs UUID y fechas timestamptz.",
+      "Borrado en cascada desde el caso."
+    ],
+    "enums": {
+      "entity_type": [
+        "person",
+        "organization",
+        "location",
+        "event",
+        "document",
+        "account",
+        "phone",
+        "vehicle",
+        "other"
+      ],
+      "relationship_direction": [
+        "unidirectional",
+        "bidirectional"
+      ],
+      "source_type": [
+        "web",
+        "document",
+        "social_media",
+        "database",
+        "interview",
+        "news",
+        "other"
+      ],
+      "reliability_level": [
+        "unknown",
+        "low",
+        "medium",
+        "high"
+      ],
+      "suggestion_status": [
+        "pending",
+        "accepted",
+        "rejected",
+        "edited"
+      ],
+      "case_status": [
+        "open",
+        "archived"
+      ],
+      "user_role": [
+        "user",
+        "admin"
+      ]
+    },
+    "intensityScale": {
+      "min": 1,
+      "max": 5,
+      "labels": {
+        "1": "Hipotética",
+        "2": "Débil",
+        "3": "Moderada",
+        "4": "Fuerte",
+        "5": "Confirmada"
+      }
+    },
+    "tables": [
+      {
+        "name": "users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK default gen_random_uuid()"
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "constraints": "UNIQUE NOT NULL"
+          },
+          {
+            "name": "password_hash",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "display_name",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "role",
+            "type": "text",
+            "constraints": "NOT NULL default 'user'"
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "constraints": "NOT NULL default true"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL default now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL default now()"
+          }
+        ]
+      },
+      {
+        "name": "cases",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "constraints": "FK users.id NOT NULL"
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "constraints": "NOT NULL default 'open'"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ],
+        "indexes": [
+          "(user_id, created_at DESC)"
+        ]
+      },
+      {
+        "name": "sources",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "type",
+            "type": "source_type",
+            "constraints": "NOT NULL default 'other'"
+          },
+          {
+            "name": "reliability",
+            "type": "reliability_level",
+            "constraints": "NOT NULL default 'unknown'"
+          },
+          {
+            "name": "accessed_at",
+            "type": "timestamptz",
+            "constraints": ""
+          },
+          {
+            "name": "archived_url",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "content_hash",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "captured_at",
+            "type": "timestamptz",
+            "constraints": ""
+          },
+          {
+            "name": "notes",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ]
+      },
+      {
+        "name": "entities",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "type",
+            "type": "entity_type",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "attributes",
+            "type": "jsonb",
+            "constraints": "NOT NULL default '{}'"
+          },
+          {
+            "name": "context",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ],
+        "indexes": [
+          "(case_id)",
+          "(case_id, type)",
+          "GIN(attributes)"
+        ]
+      },
+      {
+        "name": "entity_sources",
+        "columns": [
+          {
+            "name": "entity_id",
+            "type": "uuid",
+            "constraints": "FK entities.id ON DELETE CASCADE"
+          },
+          {
+            "name": "source_id",
+            "type": "uuid",
+            "constraints": "FK sources.id ON DELETE CASCADE"
+          },
+          {
+            "name": "note",
+            "type": "text",
+            "constraints": ""
+          }
+        ],
+        "primaryKey": [
+          "entity_id",
+          "source_id"
+        ]
+      },
+      {
+        "name": "relationships",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "source_entity_id",
+            "type": "uuid",
+            "constraints": "FK entities.id NOT NULL"
+          },
+          {
+            "name": "target_entity_id",
+            "type": "uuid",
+            "constraints": "FK entities.id NOT NULL"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "direction",
+            "type": "relationship_direction",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "intensity",
+            "type": "smallint",
+            "constraints": "NOT NULL CHECK 1..5"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "context",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "valid_from",
+            "type": "timestamptz",
+            "constraints": ""
+          },
+          {
+            "name": "valid_to",
+            "type": "timestamptz",
+            "constraints": ""
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ],
+        "checks": [
+          "source_entity_id <> target_entity_id",
+          "intensity BETWEEN 1 AND 5"
+        ],
+        "indexes": [
+          "(case_id)",
+          "(source_entity_id)",
+          "(target_entity_id)"
+        ]
+      },
+      {
+        "name": "relationship_sources",
+        "columns": [
+          {
+            "name": "relationship_id",
+            "type": "uuid",
+            "constraints": "FK relationships.id ON DELETE CASCADE"
+          },
+          {
+            "name": "source_id",
+            "type": "uuid",
+            "constraints": "FK sources.id ON DELETE CASCADE"
+          },
+          {
+            "name": "note",
+            "type": "text",
+            "constraints": ""
+          }
+        ],
+        "primaryKey": [
+          "relationship_id",
+          "source_id"
+        ]
+      },
+      {
+        "name": "events",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "entity_id",
+            "type": "uuid",
+            "constraints": "FK entities.id ON DELETE SET NULL"
+          },
+          {
+            "name": "relationship_id",
+            "type": "uuid",
+            "constraints": "FK relationships.id ON DELETE SET NULL"
+          },
+          {
+            "name": "occurred_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "source_id",
+            "type": "uuid",
+            "constraints": "FK sources.id ON DELETE SET NULL"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ],
+        "indexes": [
+          "(case_id, occurred_at)"
+        ]
+      },
+      {
+        "name": "context_documents",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "filename",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "mime_type",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ]
+      },
+      {
+        "name": "context_chunks",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "document_id",
+            "type": "uuid",
+            "constraints": "FK context_documents.id ON DELETE CASCADE"
+          },
+          {
+            "name": "chunk_index",
+            "type": "integer",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "embedding",
+            "type": "vector(384)",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "metadata",
+            "type": "jsonb",
+            "constraints": "NOT NULL default '{}'"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          }
+        ],
+        "indexes": [
+          "(case_id)",
+          "HNSW(embedding vector_cosine_ops)"
+        ]
+      },
+      {
+        "name": "suggestions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": "FK cases.id ON DELETE CASCADE"
+          },
+          {
+            "name": "source_entity_id",
+            "type": "uuid",
+            "constraints": "FK entities.id"
+          },
+          {
+            "name": "target_entity_id",
+            "type": "uuid",
+            "constraints": "FK entities.id"
+          },
+          {
+            "name": "suggested_type",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "suggested_direction",
+            "type": "relationship_direction",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "suggested_intensity",
+            "type": "smallint",
+            "constraints": "CHECK 1..5"
+          },
+          {
+            "name": "rationale",
+            "type": "text",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "confidence",
+            "type": "numeric(3,2)",
+            "constraints": "CHECK 0..1"
+          },
+          {
+            "name": "evidence_chunk_ids",
+            "type": "uuid[]",
+            "constraints": ""
+          },
+          {
+            "name": "status",
+            "type": "suggestion_status",
+            "constraints": "NOT NULL default 'pending'"
+          },
+          {
+            "name": "created_relationship_id",
+            "type": "uuid",
+            "constraints": "FK relationships.id"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": "NOT NULL"
+          },
+          {
+            "name": "reviewed_at",
+            "type": "timestamptz",
+            "constraints": ""
+          }
+        ]
+      },
+      {
+        "name": "audit_log",
+        "optional": true,
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "constraints": "PK"
+          },
+          {
+            "name": "case_id",
+            "type": "uuid",
+            "constraints": ""
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "constraints": ""
+          },
+          {
+            "name": "action",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "entity_table",
+            "type": "text",
+            "constraints": ""
+          },
+          {
+            "name": "entity_id",
+            "type": "uuid",
+            "constraints": ""
+          },
+          {
+            "name": "diff",
+            "type": "jsonb",
+            "constraints": ""
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "constraints": ""
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "basePath": "/api/v1",
+    "format": "REST",
+    "contentType": "application/json",
+    "auth": {
+      "scheme": "Bearer JWT",
+      "accessTokenMinutes": 30,
+      "refreshTokenDays": 7,
+      "refreshRotation": true
+    },
+    "conventions": {
+      "ids": "uuid v4",
+      "dates": "ISO 8601 con zona",
+      "jsonCase": "snake_case",
+      "pagination": "?limit=20&offset=0 -> { items, total }",
+      "errors": {
+        "detail": "mensaje legible",
+        "code": "CASE_NOT_FOUND"
+      }
+    },
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/auth/register",
+        "description": "Registro de usuario",
+        "auth": false
+      },
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "description": "Login, devuelve access y refresh",
+        "auth": false
+      },
+      {
+        "method": "POST",
+        "path": "/auth/refresh",
+        "description": "Renovar access token",
+        "auth": false
+      },
+      {
+        "method": "POST",
+        "path": "/auth/logout",
+        "description": "Cerrar sesión y revocar refresh",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/me",
+        "description": "Usuario actual",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases",
+        "description": "Listar casos del usuario",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases",
+        "description": "Crear caso",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}",
+        "description": "Detalle del caso",
+        "auth": true
+      },
+      {
+        "method": "PATCH",
+        "path": "/cases/{case_id}",
+        "description": "Editar caso",
+        "auth": true
+      },
+      {
+        "method": "DELETE",
+        "path": "/cases/{case_id}",
+        "description": "Eliminar caso",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/entities",
+        "description": "Listar entidades",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/entities",
+        "description": "Crear entidad",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/entities/{entity_id}",
+        "description": "Detalle de entidad",
+        "auth": true
+      },
+      {
+        "method": "PATCH",
+        "path": "/entities/{entity_id}",
+        "description": "Editar entidad",
+        "auth": true
+      },
+      {
+        "method": "DELETE",
+        "path": "/entities/{entity_id}",
+        "description": "Eliminar entidad",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/relationships",
+        "description": "Listar relaciones",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/relationships",
+        "description": "Crear relación",
+        "auth": true
+      },
+      {
+        "method": "PATCH",
+        "path": "/relationships/{relationship_id}",
+        "description": "Editar relación",
+        "auth": true
+      },
+      {
+        "method": "DELETE",
+        "path": "/relationships/{relationship_id}",
+        "description": "Eliminar relación",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/sources",
+        "description": "Listar fuentes",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/sources",
+        "description": "Crear fuente",
+        "auth": true
+      },
+      {
+        "method": "PATCH",
+        "path": "/sources/{source_id}",
+        "description": "Editar fuente",
+        "auth": true
+      },
+      {
+        "method": "DELETE",
+        "path": "/sources/{source_id}",
+        "description": "Eliminar fuente",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/events",
+        "description": "Listar eventos",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/events",
+        "description": "Crear evento",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/graph",
+        "description": "Nodos y aristas para el grafo",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/timeline",
+        "description": "Eventos ordenados cronológicamente",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/context/documents",
+        "description": "Subir documento de contexto",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/suggestions",
+        "description": "Generar sugerencias RAG",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/cases/{case_id}/suggestions",
+        "description": "Listar sugerencias",
+        "auth": true
+      },
+      {
+        "method": "PATCH",
+        "path": "/suggestions/{suggestion_id}",
+        "description": "Aceptar/editar/rechazar sugerencia",
+        "auth": true
+      },
+      {
+        "method": "POST",
+        "path": "/cases/{case_id}/export/pdf",
+        "description": "Generar informe PDF",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/health",
+        "description": "Estado del servicio",
+        "auth": false
+      }
+    ],
+    "graphResponseExample": {
+      "nodes": [
+        {
+          "id": "uuid-1",
+          "type": "person",
+          "label": "Ana Pérez",
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "uuid-r1",
+          "source": "uuid-1",
+          "target": "uuid-2",
+          "label": "trabaja en",
+          "direction": "unidirectional",
+          "intensity": 4
+        }
+      ]
+    }
+  },
+  "techStack": {
+    "frontend": {
+      "language": "TypeScript",
+      "framework": "Next.js (App Router)",
+      "ui": "React",
+      "styles": "Tailwind CSS o CSS Modules (elegir uno)",
+      "dataFetching": "TanStack Query",
+      "forms": "React Hook Form + Zod",
+      "graph": "React Flow (@xyflow/react)",
+      "timeline": "lista cronológica con eje (o vis-timeline)",
+      "pdfClient": "print CSS / html-to-image",
+      "testing": [
+        "Vitest",
+        "React Testing Library",
+        "Playwright"
+      ],
+      "quality": [
+        "ESLint",
+        "Prettier"
+      ]
+    },
+    "backend": {
+      "language": "Python 3.12+",
+      "framework": "FastAPI",
+      "validation": "Pydantic v2",
+      "orm": "SQLAlchemy 2.x async",
+      "driver": "asyncpg",
+      "migrations": "Alembic",
+      "auth": "Argon2id + JWT (access/refresh)",
+      "pdf": "WeasyPrint (o print CSS)",
+      "embeddings": "sentence-transformers/all-MiniLM-L6-v2 (384)",
+      "llm": "Ollama (local) con modo none",
+      "testing": [
+        "pytest",
+        "pytest-asyncio",
+        "httpx"
+      ],
+      "quality": [
+        "Ruff",
+        "mypy"
+      ]
+    },
+    "database": {
+      "engine": "PostgreSQL 16+",
+      "extensions": [
+        "pgvector",
+        "pg_trgm"
+      ],
+      "cache": "Redis 7+ (opcional)"
+    },
+    "infrastructure": {
+      "containers": "Docker + Docker Compose",
+      "services": [
+        "db",
+        "backend",
+        "frontend"
+      ],
+      "optionalServices": [
+        "redis",
+        "ollama"
+      ]
+    },
+    "referenceVersions": {
+      "note": "Orientativas; fijar versiones estables al crear el proyecto.",
+      "next": "15+",
+      "react": "19+",
+      "typescript": "5.x",
+      "fastapi": "0.11x",
+      "python": "3.12+",
+      "postgresql": "16+",
+      "pgvector": "0.7+",
+      "redis": "7+",
+      "reactFlow": "12+"
+    }
+  },
+  "architecture": {
+    "style": "Monolito modular en capas (frontend + API REST + PostgreSQL)",
+    "repo": "monorepo",
+    "backendLayers": [
+      "routers",
+      "schemas (Pydantic)",
+      "services",
+      "repositories",
+      "models (SQLAlchemy)"
+    ],
+    "frontendStructure": [
+      "app (rutas)",
+      "components",
+      "features",
+      "lib (api/query)",
+      "hooks",
+      "types"
+    ],
+    "principles": [
+      "Walking skeleton primero",
+      "Rebanadas verticales",
+      "MVP antes que perfección",
+      "Riesgo primero (RAG, grafo, PDF)",
+      "Una sola fuente de verdad (BD/API)",
+      "Todo reproducible con Docker"
+    ],
+    "dataFlow": "Frontend -> FastAPI -> PostgreSQL (+ pgvector) -> respuesta JSON -> UI",
+    "deployment": {
+      "local": "docker compose up --build",
+      "optionalCloud": [
+        "VPS con Docker",
+        "Render/Railway/Fly.io",
+        "Vercel para frontend"
+      ],
+      "https": "obligatorio en producción"
+    },
+    "decisions": [
+      {
+        "id": "ADR-01",
+        "decision": "Monorepo",
+        "reason": "Simplicidad de entrega y despliegue."
+      },
+      {
+        "id": "ADR-02",
+        "decision": "FastAPI + PostgreSQL",
+        "reason": "Async, tipado, OpenAPI y un solo motor con pgvector."
+      },
+      {
+        "id": "ADR-03",
+        "decision": "Next.js como frontend, no como API",
+        "reason": "La lógica vive en FastAPI."
+      },
+      {
+        "id": "ADR-04",
+        "decision": "React Flow para el grafo",
+        "reason": "Interactivo y React-native; menor coste."
+      },
+      {
+        "id": "ADR-05",
+        "decision": "RAG con revisión humana",
+        "reason": "Ética y control; la IA sugiere, no decide."
+      },
+      {
+        "id": "ADR-06",
+        "decision": "Docker Compose",
+        "reason": "Reproducibilidad y defensa."
+      },
+      {
+        "id": "ADR-07",
+        "decision": "Redis opcional",
+        "reason": "Evitar complejidad prematura."
+      }
+    ]
+  },
+  "security": {
+    "passwords": {
+      "algorithm": "Argon2id",
+      "params": {
+        "timeCost": 3,
+        "memoryCost": 65536,
+        "parallelism": 4,
+        "hashLen": 32,
+        "saltLen": 16
+      },
+      "minLength": 12
+    },
+    "tokens": {
+      "access": {
+        "minutes": 30,
+        "algorithm": "HS256"
+      },
+      "refresh": {
+        "days": 7,
+        "rotation": true,
+        "reuseDetection": true
+      },
+      "storage": "cookie HttpOnly+Secure+SameSite (recomendado) o memoria"
+    },
+    "authorization": [
+      "Comprobar propiedad del caso en cada recurso.",
+      "Devolver 404 (no 403) para no revelar recursos ajenos.",
+      "Aplicar a entidades, relaciones, fuentes, eventos, documentos y sugerencias."
+    ],
+    "validation": "Pydantic en entrada; response_model en salida; no usar assert para datos de usuario.",
+    "injection": "SQLAlchemy parametrizado; sin SQL concatenado.",
+    "cors": "Lista explícita de orígenes; nunca '*' con credenciales.",
+    "rateLimiting": {
+      "login": "5-10/min por IP+email",
+      "register": "3/min por IP",
+      "suggestions": "5/min por usuario",
+      "exportPdf": "3/min por usuario",
+      "general": "60-120/min por IP"
+    },
+    "headers": [
+      "Strict-Transport-Security",
+      "X-Content-Type-Options: nosniff",
+      "X-Frame-Options: DENY",
+      "Referrer-Policy",
+      "Content-Security-Policy",
+      "Permissions-Policy"
+    ],
+    "uploads": "Validar tipo/tamaño, nombre UUID, no ejecutar, límite 10 MB.",
+    "secrets": ".env fuera de Git; JWT_SECRET aleatorio; secretos por entorno.",
+    "privacy": [
+      "Datos de fuentes abiertas con finalidad académica/analítica.",
+      "Minimización y finalidad.",
+      "Modelo LLM local por defecto.",
+      "Aviso de uso de IA y consentimiento para LLM externo.",
+      "Exportación/borrado de datos del caso."
+    ],
+    "ethics": "No perfilado, no scoring de peligrosidad, no vigilancia, no conclusiones automáticas."
+  },
+  "rag": {
+    "objective": "Sugerir relaciones entre entidades existentes a partir del contexto subido, con justificación, confianza y revisión humana.",
+    "principles": [
+      "human-in-the-loop",
+      "trazabilidad",
+      "privacidad",
+      "degradación elegante",
+      "no alucinación como verdad"
+    ],
+    "pipeline": [
+      "Subida de documentos (TXT/PDF) y extracción de texto",
+      "Chunking (400-800 caracteres, 10-20% solapamiento)",
+      "Embeddings (384 dims, all-MiniLM-L6-v2)",
+      "Almacenamiento en context_chunks con pgvector",
+      "Consulta con entidades candidatas + contexto",
+      "Búsqueda top-k (k=5-8) filtrada por case_id",
+      "Prompt estricto con salida JSON",
+      "Validación Pydantic e IDs",
+      "Persistencia en suggestions (pending)",
+      "Revisión humana: aceptar/editar/rechazar"
+    ],
+    "embeddingModel": "sentence-transformers/all-MiniLM-L6-v2",
+    "embeddingDimensions": 384,
+    "vectorStore": "pgvector (HNSW, vector_cosine_ops)",
+    "llm": {
+      "default": "ollama",
+      "fallback": "none",
+      "temperature": 0.2,
+      "maxSuggestions": 10
+    },
+    "promptConstraints": [
+      "Usar solo el contexto proporcionado.",
+      "No inventar datos.",
+      "Devolver solo JSON válido.",
+      "Citar evidence_chunk_ids.",
+      "Confianza entre 0 y 1."
+    ],
+    "suggestionFields": [
+      "source_entity_id",
+      "target_entity_id",
+      "type",
+      "direction",
+      "intensity",
+      "rationale",
+      "confidence",
+      "evidence_chunk_ids"
+    ],
+    "humanReview": {
+      "actions": [
+        "accept",
+        "edit",
+        "reject"
+      ],
+      "rules": [
+        "Aceptar requiere confirmación y crea la relación.",
+        "Rechazar archiva con status=rejected.",
+        "Nunca se crea una relación sin clic explícito."
+      ]
+    },
+    "fallback": [
+      "Sin LLM: panel deshabilitado con aviso; CRUD manual sigue funcionando.",
+      "Sin embeddings: búsqueda por texto (pg_trgm/ILIKE).",
+      "Sin documentos: botón de sugerencias deshabilitado con tooltip."
+    ],
+    "evaluation": [
+      "precisión de sugerencias",
+      "cobertura",
+      "utilidad percibida",
+      "latencia",
+      "salidas inválidas"
+    ]
+  },
+  "visualization": {
+    "graph": {
+      "library": "React Flow (@xyflow/react)",
+      "nodeMapping": {
+        "type": "color/forma",
+        "name": "label"
+      },
+      "edgeMapping": {
+        "direction": "markerEnd o marcadores en ambos extremos",
+        "intensity": "strokeWidth 1-5 y opacidad",
+        "type": "label"
+      },
+      "interactions": [
+        "seleccionar",
+        "arrastrar",
+        "zoom",
+        "filtrar",
+        "buscar",
+        "panel de detalle"
+      ],
+      "performanceTarget": "200 nodos / 500 aristas"
+    },
+    "timeline": {
+      "approach": "lista cronológica agrupada + eje visual simple",
+      "features": [
+        "orden por occurred_at",
+        "selección con detalle y fuente",
+        "filtros por fecha/tipo"
+      ],
+      "optionalLibrary": "vis-timeline"
+    },
+    "export": {
+      "formats": [
+        "pdf"
+      ],
+      "recommended": "HTML (Jinja2) + WeasyPrint; grafo como imagen con html-to-image",
+      "fallback": "CSS @media print",
+      "content": [
+        "portada",
+        "resumen ejecutivo",
+        "grafo",
+        "línea temporal",
+        "fichas con fuentes",
+        "anexo de fuentes"
+      ]
+    }
+  },
+  "planning": {
+    "start": "2026-12-03",
+    "deadline": "2027-02-15",
+    "days": 75,
+    "weeks": 10.5,
+    "hoursPerWeek": "20-30",
+    "totalHoursEstimate": 239,
+    "phases": [
+      {
+        "id": "F0",
+        "name": "Fundamentos y esqueleto",
+        "start": "2026-12-03",
+        "end": "2026-12-13",
+        "days": 11,
+        "hours": 14,
+        "tasks": [
+          "Congelar alcance MoSCoW y leer docs",
+          "Crear repo, .gitignore, .env.example, README",
+          "docker-compose con db (pgvector), backend y frontend",
+          "Backend hello world + /health + /docs",
+          "Frontend hello world consumiendo /health",
+          "Configurar Ruff/ESLint/Prettier y pre-commit",
+          "Dibujar modelo de datos (ER)",
+          "Wireframes de pantallas clave",
+          "Plan de estudio"
+        ],
+        "deliverable": "Repo reproducible con los tres servicios y modelo aprobado",
+        "milestone": "M0"
+      },
+      {
+        "id": "F1",
+        "name": "Backend: modelo, auth y CRUD",
+        "start": "2026-12-14",
+        "end": "2027-01-03",
+        "days": 21,
+        "hours": 55,
+        "tasks": [
+          "SQLAlchemy async + asyncpg + Alembic",
+          "Migración inicial de tablas",
+          "Argon2id + JWT (registro/login/refresh/logout)",
+          "get_current_user y comprobación de propiedad",
+          "CRUD de casos",
+          "CRUD de entidades (JSONB)",
+          "CRUD de relaciones con validaciones",
+          "CRUD de fuentes + N:M",
+          "CRUD de eventos",
+          "Seed de caso demo",
+          "Tests de auth, permisos y validaciones"
+        ],
+        "deliverable": "API usable y documentada con tests",
+        "milestone": "M1"
+      },
+      {
+        "id": "F2",
+        "name": "Frontend base + CRUD",
+        "start": "2027-01-04",
+        "end": "2027-01-17",
+        "days": 14,
+        "hours": 45,
+        "tasks": [
+          "Cliente API tipado + TanStack Query",
+          "Pantallas de registro y login",
+          "Layout protegido y navegación",
+          "CRUD de casos en UI",
+          "CRUD de entidades (RHF + Zod)",
+          "CRUD de relaciones (tipo/dirección/intensidad)",
+          "Fuentes y asociación",
+          "Estados de carga/error/vacío"
+        ],
+        "deliverable": "Flujo caso -> entidades -> relaciones -> fuentes desde la UI",
+        "milestone": "M2"
+      },
+      {
+        "id": "F3",
+        "name": "Grafo interactivo",
+        "start": "2027-01-18",
+        "end": "2027-01-28",
+        "days": 11,
+        "hours": 35,
+        "tasks": [
+          "Endpoint /graph",
+          "Integrar React Flow",
+          "Mapear tipo/dirección/intensidad",
+          "Layout y fitView",
+          "Panel de detalle al seleccionar",
+          "Filtros y búsqueda",
+          "Probar con 200 nodos"
+        ],
+        "deliverable": "Grafo navegable y legible",
+        "milestone": "M3"
+      },
+      {
+        "id": "F4",
+        "name": "Timeline + procedencia",
+        "start": "2027-01-29",
+        "end": "2027-02-04",
+        "days": 7,
+        "hours": 20,
+        "tasks": [
+          "Endpoint /timeline",
+          "Vista cronológica",
+          "CRUD de eventos",
+          "Panel de fuente/contexto reutilizable",
+          "Enlaces dato -> fuente",
+          "Filtros por fecha y tipo"
+        ],
+        "deliverable": "Línea temporal y trazabilidad visible",
+        "milestone": "M4"
+      },
+      {
+        "id": "F5",
+        "name": "Caso de estudio + PDF (+ RAG opcional)",
+        "start": "2027-02-05",
+        "end": "2027-02-11",
+        "days": 7,
+        "hours": 45,
+        "tasks": [
+          "Diseñar el caso ficticio (entidades, relaciones, fuentes y eventos)",
+          "Cargar los datos del caso en el prototipo",
+          "Representar el caso en grafo y línea temporal",
+          "Analizar el caso y documentar hallazgos y límites",
+          "Redactar el capítulo de aplicación al caso ficticio",
+          "Generación PDF (print CSS o WeasyPrint)",
+          "Exportar grafo a imagen",
+          "RAG opcional: subida de documentos, embeddings y sugerencias",
+          "RAG opcional: UI de tarjetas aceptar/editar/rechazar",
+          "Modo none/fallback si no hay LLM"
+        ],
+        "deliverable": "Caso ficticio documentado + informe PDF (+ sugerencias RAG si da tiempo)",
+        "milestone": "M5"
+      },
+      {
+        "id": "F6",
+        "name": "Cierre, memoria y entrega",
+        "start": "2027-02-12",
+        "end": "2027-02-15",
+        "days": 4,
+        "hours": 25,
+        "tasks": [
+          "Tests E2E del flujo principal",
+          "Revisión de seguridad",
+          "Seed final y datos demo",
+          "Redactar discusión y conclusiones",
+          "Integrar capítulos de la memoria",
+          "Manual de usuario",
+          "Guion y ensayo de demo con el caso ficticio",
+          "Probar docker compose desde cero",
+          "Backup y checklist de entrega"
+        ],
+        "deliverable": "Memoria integrada, proyecto entregable y demo ensayada",
+        "milestone": "M6"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "date": "2026-12-13",
+        "criteria": "Docker levanta los 3 servicios y /health responde"
+      },
+      {
+        "id": "M1",
+        "date": "2027-01-03",
+        "criteria": "Auth + CRUD + tests verdes"
+      },
+      {
+        "id": "M2",
+        "date": "2027-01-17",
+        "criteria": "Flujo completo desde la UI"
+      },
+      {
+        "id": "M3",
+        "date": "2027-01-28",
+        "criteria": "Grafo con dirección e intensidad"
+      },
+      {
+        "id": "M4",
+        "date": "2027-02-04",
+        "criteria": "Timeline + procedencia"
+      },
+      {
+        "id": "M5",
+        "date": "2027-02-11",
+        "criteria": "Caso ficticio representado y documentado + PDF (+ RAG opcional)"
+      },
+      {
+        "id": "M6",
+        "date": "2027-02-15",
+        "criteria": "Memoria integrada, todo verde y demo ensayada"
+      }
+    ],
+    "contingency": {
+      "cutOrder": [
+        "could features (Redis, layouts, modo oscuro, import CSV)",
+        "RAG completo (dejarlo como extensión o línea futura)",
+        "métricas y audit log",
+        "filtros avanzados del grafo",
+        "edición de relaciones desde el grafo",
+        "timeline con zoom",
+        "PDF con WeasyPrint (usar print CSS)"
+      ],
+      "neverCut": [
+        "auth y permisos",
+        "CRUD de casos/entidades/relaciones/fuentes",
+        "dirección e intensidad",
+        "grafo básico",
+        "timeline básico",
+        "procedencia",
+        "caso ficticio documentado",
+        "memoria",
+        "exportación PDF",
+        "Docker reproducible"
+      ],
+      "triggers": [
+        {
+          "date": "2027-01-17",
+          "if": "no hay CRUD UI completo",
+          "then": "congelar features y terminar flujo mínimo"
+        },
+        {
+          "date": "2027-01-28",
+          "if": "el grafo no funciona",
+          "then": "visualización simple y seguir"
+        },
+        {
+          "date": "2027-02-04",
+          "if": "faltan timeline/procedencia",
+          "then": "timeline como lista simple"
+        },
+        {
+          "date": "2027-02-08",
+          "if": "RAG no arranca",
+          "then": "modo none y priorizar caso ficticio + PDF + tests"
+        },
+        {
+          "date": "2027-02-12",
+          "if": "falta memoria",
+          "then": "congelar código y escribir memoria"
+        }
+      ]
+    }
+  },
+  "deliverables": [
+    "Código en repositorio",
+    "Memoria (PDF)",
+    "Capítulos de la memoria según la estructura del .docx",
+    "Manual de usuario",
+    "Manual técnico (docs/)",
+    "Presentación",
+    "Demo funcional",
+    "Caso ficticio documentado (capítulo + datos seed)",
+    "Seed de datos",
+    "README raíz panorámico"
+  ],
+  "conventions": {
+    "naming": {
+      "database": "snake_case",
+      "typescript": "camelCase",
+      "python": "snake_case",
+      "reactComponents": "PascalCase"
+    },
+    "git": {
+      "branches": [
+        "main",
+        "feat/*",
+        "fix/*",
+        "docs/*"
+      ],
+      "commitStyle": "Conventional Commits",
+      "examples": [
+        "feat(api): add relationship CRUD",
+        "fix(ui): keep graph selection",
+        "docs(planning): update dates"
+      ]
+    },
+    "api": {
+      "basePath": "/api/v1",
+      "versioning": true,
+      "errorShape": {
+        "detail": "string",
+        "code": "string"
+      }
+    },
+    "quality": {
+      "backend": [
+        "ruff",
+        "mypy",
+        "pytest"
+      ],
+      "frontend": [
+        "eslint",
+        "prettier",
+        "tsc",
+        "vitest",
+        "playwright"
+      ]
+    }
+  },
+  "risks": [
+    {
+      "risk": "El RAG consume demasiado tiempo",
+      "probability": "alta",
+      "impact": "alto",
+      "mitigation": "Empezar con embeddings locales y prompt simple; fallback sin LLM."
+    },
+    {
+      "risk": "El grafo no rinde con muchos nodos",
+      "probability": "media",
+      "impact": "medio",
+      "mitigation": "Filtrar antes de renderizar; límite de nodos; React Flow."
+    },
+    {
+      "risk": "PDF inestable",
+      "probability": "media",
+      "impact": "medio",
+      "mitigation": "Print CSS primero; WeasyPrint después; grafo como imagen."
+    },
+    {
+      "risk": "Bloqueos por async mal usado",
+      "probability": "media",
+      "impact": "alto",
+      "mitigation": "Driver async, no requests en async def, revisión."
+    },
+    {
+      "risk": "Se va el tiempo en el frontend",
+      "probability": "alta",
+      "impact": "alto",
+      "mitigation": "Componentes simples; Tailwind/shadcn; sin design system propio."
+    },
+    {
+      "risk": "Problemas de Docker",
+      "probability": "media",
+      "impact": "medio",
+      "mitigation": "Healthchecks, .dockerignore, comandos documentados."
+    },
+    {
+      "risk": "Datos sensibles a un LLM externo",
+      "probability": "media",
+      "impact": "alto",
+      "mitigation": "Modelo local por defecto; aviso y consentimiento."
+    },
+    {
+      "risk": "Pérdida de trabajo",
+      "probability": "baja",
+      "impact": "alto",
+      "mitigation": "Git + push diario + backup de BD."
+    },
+    {
+      "risk": "Cambios de alcance",
+      "probability": "alta",
+      "impact": "alto",
+      "mitigation": "MoSCoW congelado; nuevas ideas al backlog."
+    }
+  ],
+  "acceptanceCriteria": [
+    "docker compose up --build levanta db, backend y frontend en una máquina limpia.",
+    "Un usuario puede registrarse, iniciar sesión y cerrar sesión.",
+    "Un usuario no puede acceder a recursos de otro usuario.",
+    "Se pueden crear casos, entidades, relaciones, fuentes y eventos.",
+    "Toda relación tiene dirección e intensidad válidas.",
+    "El grafo muestra nodos y aristas con tipo, dirección e intensidad.",
+    "La línea temporal muestra eventos ordenados con su fuente.",
+    "El panel de detalle muestra fuente y contexto de cada dato.",
+    "Se puede generar un PDF con portada, grafo, timeline y fichas.",
+    "Si se implementa el RAG, las sugerencias se muestran con justificación y confianza.",
+    "Si se implementa el RAG, aceptar una sugerencia crea la relación y rechazarla no crea nada.",
+    "Sin LLM disponible, la aplicación sigue funcionando.",
+    "El prototipo se aplica a un caso ficticio y se documenta (incorporación, timeline, grafo y análisis).",
+    "Un vínculo se presenta siempre como indicio, no como prueba automática de delito.",
+    "Las fuentes permiten conservar URL archivada, hash y fecha de captura cuando se implemente.",
+    "Los tests críticos pasan.",
+    "No hay secretos en el repositorio."
+  ],
+  "glossary": {
+    "OSINT": "Open Source Intelligence: inteligencia de fuentes de acceso público.",
+    "entidad": "Nodo del modelo (persona, organización, lugar, evento, documento, cuenta...).",
+    "relación": "Vínculo entre dos entidades (arista del grafo).",
+    "direccionalidad": "Sentido del vínculo: unidireccional o bidireccional.",
+    "intensidad": "Fuerza o grado de confianza del vínculo (escala 1-5).",
+    "procedencia": "Origen del dato: fuente, URL, fecha, fiabilidad y contexto.",
+    "evidencia digital": "Registro conservado con metadatos (URL archivada, hash, fecha) que permite auditar su origen e integridad.",
+    "análisis de vínculos": "Link analysis: técnica que representa gráficamente relaciones entre entidades para detectar asociaciones y estructuras.",
+    "Berkeley Protocol": "Estándar internacional para investigaciones digitales de fuentes abiertas (dignidad, minimización, preservación y análisis riguroso).",
+    "grafo": "Representación de entidades (nodos) y relaciones (aristas).",
+    "timeline": "Representación cronológica de eventos del caso.",
+    "RAG": "Retrieval-Augmented Generation: generación asistida por recuperación de contexto.",
+    "embedding": "Vector numérico que representa el significado de un texto.",
+    "human-in-the-loop": "El humano valida o corrige lo que propone la IA.",
+    "MVP": "Minimum Viable Product: versión mínima que ya aporta valor."
+  }
+}
