@@ -270,7 +270,7 @@ Escala **1–5** (entero) con esta guía, que debe mostrarse en la UI:
 | 4 | Fuerte | Evidencia clara y contrastada. |
 | 5 | Confirmada | Vínculo documentado y verificado. |
 
-Representación visual sugerida:
+Ejemplo representación visual:
 
 | Intensidad | Grosor | Opacidad |
 |-----------|--------|----------|
@@ -280,7 +280,7 @@ Representación visual sugerida:
 | 4 | 4 px | 0.9 |
 | 5 | 5 px | 1.0 |
 
-> Guarda la intensidad como **entero** y no como texto: permite ordenar, filtrar y calcular métricas. La etiqueta se deriva en la UI.
+> Guardar la intensidad como **entero** y no como texto: permite ordenar, filtrar y calcular métricas. La etiqueta se deriva en la UI.
 
 ## 6. Procedencia, evidencia y trazabilidad
 
@@ -415,7 +415,7 @@ Reglas:
 
 ## 9. Datos de ejemplo y caso ficticio (seed)
 
-Para la demo y los tests, crea un **caso ficticio** (ver [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md)) con:
+Para la demo y los tests, crear un **caso ficticio** (ver [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md)) con:
 
 - **10–15 entidades** de tipos variados: 4–6 personas, 2–3 empresas/organizaciones, 2 lugares, 1–2 teléfonos, 1–2 eventos, 1–2 documentos.
 - **12–20 relaciones** con direcciones e intensidades distintas ("trabaja en", "está asociado con", "es hermano de", "reside en", "titular de"…).
@@ -423,7 +423,7 @@ Para la demo y los tests, crea un **caso ficticio** (ver [`09-memoria-y-marco-te
 - **5–8 eventos** fechados y enlazados a entidades/relaciones y fuentes.
 - **2–3 documentos de contexto** si se implementa el RAG (opcional).
 
-Un buen seed **vende** el TFG en la defensa: debe ser verosímil, anonimizado y suficientemente rico para que el grafo y la línea temporal cuenten una historia.
+Debe ser verosímil, anonimizado y suficientemente rico para que el grafo y la línea temporal cuenten una historia.
 
 ## 10. Checklist del modelo
 

@@ -1,6 +1,6 @@
 # Planning por fases (3 dic 2026 → 15 feb 2027)
 
-> Plan realista para un TFG individual. Asume **~20–30 h/semana** (~240 h totales), con margen para imprevistos. Si tu disponibilidad es menor, recorta por la cola (ver §6), nunca el MVP.
+> Plan realista. Asume **~20–30 h/semana** (~240 h totales), con margen para imprevistos.
 
 ## 1. Supuestos
 
@@ -58,8 +58,6 @@ gantt
 | **M5** | 11 feb | Caso ficticio representado y documentado + exportación PDF (+ RAG opcional). |
 | **M6** | 15 feb | Memoria integrada, todo verde y demo ensayada. |
 
-> **Si fallas un hito, no arrastres la deuda al siguiente sin decidir qué recortas.** Revisa §6 el mismo día.
-
 ---
 
 ## 4. Fases detalladas
@@ -86,7 +84,7 @@ gantt
 - `/health` devuelve 200 y el frontend lo muestra.
 - El modelo ER está en `docs/04` y no tiene dudas abiertas.
 
-**Riesgo:** perder días configurando Docker. **Timebox:** 2 días; si falla, usa SQLite local temporalmente y sigue.
+**Riesgo:** perder días configurando Docker. **Timebox:** 2 días; si falla --> SQLite local temporalmente.
 
 ---
 
@@ -115,8 +113,6 @@ gantt
 - Un usuario no puede ver ni modificar recursos de otro (test explícito).
 - Swagger permite el flujo completo de auth + CRUD.
 
-**Consejo:** haz primero **auth** y **casos**; luego entidades/relaciones. No empieces por el RAG.
-
 ---
 
 ### Fase 2 · Frontend base + CRUD (4–17 ene · 45 h)
@@ -141,7 +137,7 @@ gantt
 - Los errores de la API se muestran de forma comprensible.
 - Nada de `any` en el dominio.
 
-**Consejo:** no diseñes un design system propio. Usa Tailwind/shadcn y componentes simples.
+**Consejo:** Tailwind/shadcn y componentes simples.
 
 ---
 
@@ -218,7 +214,7 @@ gantt
 - El PDF incluye portada, grafo, timeline y fichas con fuentes.
 - Sin LLM, la app sigue funcionando.
 
-**Consejo:** el PDF más simple que funcione (print CSS) ya cumple; mejóralo solo si sobra tiempo. El caso ficticio vale más para la nota que un RAG a medias.
+**Consejo:** mejorar PDF solo si sobra tiempo. El caso ficticio vale más para la nota que el RAG a medias.
 
 ---
 
@@ -265,8 +261,6 @@ gantt
 
 ### 5.1 Redacción de la memoria en paralelo
 
-No dejes la memoria para el final. Cada fase del código alimenta un capítulo:
-
 | Semana | Capítulo a redactar | Apóyate en |
 |--------|---------------------|------------|
 | 1–2 | Introducción y resumen | `docs/00`, `docs/01` |
@@ -278,11 +272,11 @@ No dejes la memoria para el final. Cada fase del código alimenta un capítulo:
 | 11–12 | Discusión y conclusiones | Resultados y límites |
 | 12 | Revisión, referencias y anexos | Zotero + checklist de `docs/08` |
 
-> Regla: al cerrar cada fase, escribe 1–2 páginas con qué se hizo, qué problemas surgieron, qué decisiones se tomaron y qué queda pendiente. Eso se convierte directamente en el capítulo de desarrollo.
+> Regla: al cerrar cada fase, escribir 1–2 páginas con qué hice, qué problemas surgieron, qué decisiones tomé y qué queda pendiente.
 
 ## 6. Plan de contingencia (qué recortar y en qué orden)
 
-Si vas retrasado, **recorta por la cola**, nunca el núcleo:
+**Recortar por la cola**, nunca el núcleo:
 
 **Orden de recorte (de primero a último)**
 
@@ -294,7 +288,7 @@ Si vas retrasado, **recorta por la cola**, nunca el núcleo:
 6. Timeline con zoom (deja lista cronológica con eje simple).
 7. PDF con WeasyPrint (deja print CSS).
 
-**Nunca recortes**
+**Nunca recortar**
 
 - Autenticación y permisos.
 - CRUD de casos, entidades, relaciones, fuentes.
@@ -317,14 +311,7 @@ Si vas retrasado, **recorta por la cola**, nunca el núcleo:
 | 8 feb | RAG no arranca | Activa modo `none`, deja el RAG como trabajo futuro y prioriza caso ficticio + PDF + tests. |
 | 12 feb | Falta memoria | Congela código, escribe memoria y prepara demo. **La memoria es obligatoria.** |
 
-## 7. Ritual semanal (recomendado)
-
-- **Lunes (30 min):** revisar hitos, elegir 3 objetivos de la semana, actualizar tablero.
-- **Cada día (5 min):** anotar qué hiciste y qué bloquea.
-- **Viernes (30 min):** demo interna de lo hecho, tests, commit de cierre, ajustar plan.
-- **Domingo:** descanso o estudio ligero (no código nuevo).
-
-## 8. Definition of Done (por funcionalidad)
+## 7. Definition of Done (por funcionalidad)
 
 Una funcionalidad está "hecha" cuando:
 
@@ -337,14 +324,14 @@ Una funcionalidad está "hecha" cuando:
 - [ ] Está commiteada en `main`.
 - [ ] No introduce secretos ni `console.log`/`print` de depuración.
 
-## 9. Seguimiento
+## 8. Seguimiento
 
 - **Tablero Kanban:** `Backlog → Doing → Review → Done`.
 - **Un WIP limit:** máximo 1–2 tareas en `Doing`.
 - **Burn-down simple:** tareas del MVP cerradas / total.
 - **Registro de decisiones:** cada cambio de alcance, con fecha y motivo (útil para la memoria).
 
-## 10. Entregables del TFG
+## 9. Entregables del TFG
 
 | Entregable | Cuándo | Estado |
 |-----------|--------|--------|
@@ -357,7 +344,7 @@ Una funcionalidad está "hecha" cuando:
 | Demo funcional | 15 feb | |
 | Seed de datos | 15 feb | |
 
-## 11. Checklist final (15 feb)
+## 10. Checklist final (15 feb)
 
 - [ ] `docker compose up --build` en máquina limpia.
 - [ ] Flujo demo completo sin errores.

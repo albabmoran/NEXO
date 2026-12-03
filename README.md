@@ -12,8 +12,6 @@
 
 > **La red del caso, en una sola pantalla.** NEXO es una aplicación web que ayuda al criminólogo a transformar información dispersa de fuentes abiertas (OSINT) en un modelo estructurado de **entidades, relaciones, dirección e intensidad**, con **grafo interactivo**, **línea temporal**, **trazabilidad de cada fuente** y **exportación a PDF**. La IA **sugiere** relaciones; el criminólogo **decide**.
 
-Este es el README raíz: una **visión panorámica** del proyecto, su arquitectura, sus flujos y su plan. La documentación detallada vive en [`docs/`](docs/) y la especificación legible por máquinas en [`project-spec.json`](project-spec.json).
-
 | Dato académico | Valor |
 | --- | --- |
 | **Autora** | Alba Ben-Amed Morán |
@@ -29,21 +27,20 @@ Este es el README raíz: una **visión panorámica** del proyecto, su arquitectu
 ## Índice
 
 1. [Qué es NEXO](#1-qué-es-nexo)
-2. [Estado del proyecto](#2-estado-del-proyecto)
-3. [El problema y la propuesta](#3-el-problema-y-la-propuesta)
-4. [Tecnologías empleadas](#4-tecnologías-empleadas)
-5. [Arquitectura global](#5-arquitectura-global)
-6. [Flujos principales](#6-flujos-principales)
-7. [Modelo de datos](#7-modelo-de-datos)
-8. [Funcionalidades del MVP](#8-funcionalidades-del-mvp)
-9. [Estructura del repositorio](#9-estructura-del-repositorio)
-10. [Puesta en marcha](#10-puesta-en-marcha)
-11. [Seguridad, privacidad y ética](#11-seguridad-privacidad-y-ética)
-12. [IA / RAG: la IA sugiere, el humano decide](#12-ia--rag-la-ia-sugiere-el-humano-decide)
-13. [Planning y hitos](#13-planning-y-hitos)
-14. [Pruebas y calidad](#14-pruebas-y-calidad)
-15. [Documentación](#15-documentación)
-16. [Próximos pasos](#16-próximos-pasos)
+2. [El problema y la propuesta](#2-el-problema-y-la-propuesta)
+3. [Tecnologías empleadas](#3-tecnologías-empleadas)
+4. [Arquitectura global](#4-arquitectura-global)
+5. [Flujos principales](#5-flujos-principales)
+6. [Modelo de datos](#6-modelo-de-datos)
+7. [Funcionalidades del MVP](#7-funcionalidades-del-mvp)
+8. [Estructura del repositorio](#8-estructura-del-repositorio)
+9. [Puesta en marcha](#9-puesta-en-marcha)
+10. [Seguridad, privacidad y ética](#10-seguridad-privacidad-y-ética)
+11. [IA / RAG: la IA sugiere, el humano decide](#11-ia--rag-la-ia-sugiere-el-humano-decide)
+12. [Planning y hitos](#12-planning-y-hitos)
+13. [Pruebas y calidad](#13-pruebas-y-calidad)
+14. [Documentación](#14-documentación)
+15. [Próximos pasos](#15-próximos-pasos)
 
 ---
 
@@ -65,25 +62,7 @@ NEXO **no busca en Internet**. Se sitúa **después** de la recopilación de fue
 
 ---
 
-## 2. Estado del proyecto
-
-> **Instante de la foto: 3 de diciembre de 2026 · fase de especificación.** El repositorio contiene la documentación completa y la especificación; el código se construye por fases hasta el **15 de febrero de 2027**.
-
-| Aspecto | Estado real |
-| --- | --- |
-| Documentación | **Completa**: visión, requisitos, tecnologías, arquitectura, modelo de datos, RAG, seguridad, planning, metodología y memoria/marco teórico. |
-| Especificación | [`project-spec.json`](project-spec.json) validado y listo para agentes. |
-| Código | **Pendiente**: arranca en la Fase 0 (esqueleto + Docker). |
-| Base de datos | Modelo diseñado; migraciones pendientes. |
-| IA / RAG | Diseñada la pipeline; **opcional** en Fase 5 (si el núcleo está cerrado). |
-| Caso ficticio | Diseñado en [`docs/09`](docs/09-memoria-y-marco-teorico.md); se carga en Fase 5. |
-| Entrega | 15 feb 2027. |
-
-**Alcance congelado (MoSCoW):** el MVP incluye auth, casos, entidades, relaciones, fuentes, grafo, timeline, PDF y un **caso ficticio** de validación. El RAG es *should* (opcional). Quedan fuera el scraping, la verificación automática de fuentes, la inferencia de vínculos ocultos, el perfilado y la vigilancia.
-
----
-
-## 3. El problema y la propuesta
+## 2. El problema y la propuesta
 
 ### El problema
 
@@ -102,7 +81,7 @@ Si el criminólogo ve **qué sabe, de dónde lo sabe, cuándo ocurrió y con qu�
 
 ---
 
-## 4. Tecnologías empleadas
+## 3. Tecnologías empleadas
 
 ### Frontend
 
@@ -146,7 +125,7 @@ Si el criminólogo ve **qué sabe, de dónde lo sabe, cuándo ocurrió y con qu�
 
 ---
 
-## 5. Arquitectura global
+## 4. Arquitectura global
 
 ```mermaid
 flowchart LR
@@ -194,9 +173,9 @@ flowchart LR
 
 ---
 
-## 6. Flujos principales
+## 5. Flujos principales
 
-### 6.1 Crear una relación (A → B con intensidad)
+### 5.1 Crear una relación (A → B con intensidad)
 
 ```mermaid
 sequenceDiagram
@@ -216,7 +195,7 @@ sequenceDiagram
     F-->>U: Arista visible con flecha y grosor
 ```
 
-### 6.2 Sugerencia RAG (human-in-the-loop)
+### 5.2 Sugerencia RAG (human-in-the-loop)
 
 ```mermaid
 sequenceDiagram
@@ -242,7 +221,7 @@ sequenceDiagram
     A-->>F: Confirmación
 ```
 
-### 6.3 Exportar el informe PDF
+### 5.3 Exportar el informe PDF
 
 ```text
 Caso + grafo + timeline + fichas + fuentes
@@ -254,7 +233,7 @@ Caso + grafo + timeline + fichas + fuentes
 
 ---
 
-## 7. Modelo de datos
+## 6. Modelo de datos
 
 El dominio se organiza alrededor del **caso**: todo cuelga de él y se filtra por su propietario.
 
@@ -310,7 +289,7 @@ erDiagram
 
 ---
 
-## 8. Funcionalidades del MVP
+## 7. Funcionalidades del MVP
 
 | Funcionalidad | Estado | Fase |
 | --- | --- | --- |
@@ -328,9 +307,9 @@ erDiagram
 
 **Fuera de alcance:** búsqueda/scraping automatizado, verificación automática de fuentes, inferencia de vínculos ocultos o responsabilidad penal, perfilado o scoring de peligrosidad, vigilancia en tiempo real, colaboración en tiempo real y app móvil nativa.
 
-### 8.1 Caso ficticio de validación
+### 7.1 Caso ficticio de validación
 
-El TFG exige aplicar el prototipo a un **caso ficticio verosímil y anonimizado** (nada de personas reales). El caso de demostración incluye:
+El TFG aplica el prototipo a un **caso ficticio verosímil y anonimizado**. El caso de demostración incluye:
 
 - **10–15 entidades:** 4–6 personas, 2–3 empresas, 2 lugares, 1–2 teléfonos, 1–2 eventos, 1–2 documentos.
 - **12–20 relaciones** con direcciones e intensidades variadas ("trabaja en", "está asociado con", "es hermano de", "reside en"…).
@@ -341,23 +320,22 @@ El análisis debe distinguir **hecho, interpretación e hipótesis**, señalar n
 
 ---
 
-## 9. Estructura del repositorio
+## 8. Estructura del repositorio
 
 | Ruta | Contenido |
 | --- | --- |
 | `README.md` | Este documento: visión general, diagramas y enlaces. |
 | `docs/` | Documentación técnica completa (visión, tecnologías, arquitectura, modelo, RAG, seguridad, planning, metodología). |
-| `project-spec.json` | Especificación legible por máquinas para agentes. |
+| `project-spec.json` | Especificación en JSON. |
 | `backend/` | *(a crear)* API FastAPI, modelos, migraciones, servicios, RAG y tests. |
 | `frontend/` | *(a crear)* Next.js + React + TS, features, componentes y estilos. |
 | `docker-compose.yml` | *(a crear)* `db` (pgvector), `backend`, `frontend`, `redis` opcional. |
 | `.env.example` | *(a crear)* Plantilla de configuración sin secretos. |
-| `tfg.md` | Idea original del TFG (documento de partida). |
 
 Estructura objetivo:
 
 ```text
-tfg/
+nexo/
 ├── README.md
 ├── project-spec.json
 ├── docs/
@@ -375,7 +353,7 @@ tfg/
 
 ---
 
-## 10. Puesta en marcha
+## 9. Puesta en marcha
 
 > Objetivo de la **Fase 0**. Cuando el esqueleto esté creado, el flujo será:
 
@@ -408,11 +386,11 @@ docker compose exec backend python -m app.scripts.seed
 | `db` | 5432 | PostgreSQL + pgvector. |
 | `redis` | 6379 | Opcional (caché / rate limit). |
 
-> No despliegues en cloud hasta que el MVP funcione en local. El despliegue es distracción hasta que hay algo que enseñar.
+> No desplegar en cloud hasta que el MVP funcione en local. El despliegue es distracción hasta que hay algo que enseñar.
 
 ---
 
-## 11. Seguridad, privacidad y ética
+## 10. Seguridad, privacidad y ética
 
 | Mecanismo | Detalle |
 | --- | --- |
@@ -434,7 +412,7 @@ docker compose exec backend python -m app.scripts.seed
 
 ---
 
-## 12. IA / RAG: la IA sugiere, el humano decide
+## 11. IA / RAG: la IA sugiere, el humano decide
 
 ```mermaid
 flowchart LR
@@ -464,7 +442,7 @@ flowchart LR
 
 ---
 
-## 13. Planning y hitos
+## 12. Planning y hitos
 
 Del **3 de diciembre de 2026** al **15 de febrero de 2027** (~10,5 semanas, ~240 h).
 
@@ -503,7 +481,7 @@ gantt
 
 ---
 
-## 14. Pruebas y calidad
+## 13. Pruebas y calidad
 
 | Suite | Herramienta | Qué cubre |
 | --- | --- | --- |
@@ -520,7 +498,7 @@ gantt
 
 ---
 
-## 15. Documentación
+## 14. Documentación
 
 | Documento | Para qué |
 | --- | --- |
@@ -534,11 +512,11 @@ gantt
 | [`docs/07-planning.md`](docs/07-planning.md) | Plan por fases, hitos y contingencia. |
 | [`docs/08-metodologia-buenas-practicas.md`](docs/08-metodologia-buenas-practicas.md) | Git, tests, estudio, recursos y entrega. |
 | [`docs/09-memoria-y-marco-teorico.md`](docs/09-memoria-y-marco-teorico.md) | Estructura de la memoria, marco teórico, herramientas, ética/legal y caso ficticio. |
-| [`project-spec.json`](project-spec.json) | Especificación completa para agentes. |
+| [`project-spec.json`](project-spec.json) | Especificación en JSON. |
 
 ---
 
-## 16. Próximos pasos
+## 15. Próximos pasos
 
 1. **Fase 0 (3–13 dic):** crear repo, Docker Compose y esqueleto vertical.
 2. **Fase 1 (14 dic–3 ene):** modelo de datos, auth y CRUD.
@@ -547,7 +525,3 @@ gantt
 5. **Fase 4 (29 ene–4 feb):** timeline y procedencia.
 6. **Fase 5 (5–11 feb):** caso ficticio, PDF y RAG opcional.
 7. **Fase 6 (12–15 feb):** tests, memoria y entrega.
-
-**Pendiente real hoy:** escribir la primera línea de código. La documentación y la especificación ya están listas para empezar.
-
-> **Hecho > perfecto.** Un MVP sólido, trazable y bien documentado vale más que una idea ambiciosa a medias.

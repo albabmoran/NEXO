@@ -1,6 +1,6 @@
 # Seguridad
 
-> La seguridad no es un módulo final: se diseña desde el modelo de datos. En un TFG de criminología, además, hay **responsabilidad ética y legal** sobre los datos tratados.
+> La seguridad no es un módulo final: se diseña desde el modelo de datos. 
 
 ## 1. Modelo de amenazas (resumen)
 
@@ -41,8 +41,8 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 ```
 
-- Nunca guardes contraseñas en claro.
-- Nunca uses MD5/SHA1/SHA256 solos.
+- Nunca guardar contraseñas en claro.
+- Nunca usar MD5/SHA1/SHA256 solos.
 - Argon2 genera salt automáticamente.
 - Si cambias parámetros, usa `ph.check_needs_rehash()` y rehashea en el login.
 
@@ -66,7 +66,7 @@ Buenas prácticas:
 - Claims: `sub`, `iat`, `exp`, `jti` (identificador único), `type`.
 - **Rotación de refresh** + detección de reutilización (revocar familia).
 - `logout` revoca el refresh (BD/Redis) y borra la cookie.
-- Nunca metas datos sensibles en el payload (es legible).
+- Nunca meter datos sensibles en el payload (es legible).
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -88,7 +88,7 @@ def create_token(sub: str, kind: str, secret: str, minutes: int) -> str:
 | Cookie `HttpOnly` + `Secure` + `SameSite=Lax/Strict` | Mitigado | Requiere protección | **Recomendado**. |
 | Memoria (variable) | Mitigado | No | Se pierde al recargar; combinar con refresh. |
 
-Si usas cookies, añade protección CSRF (token o `SameSite` estricto).
+Si uso cookies, añadir protección CSRF (token o `SameSite` estricto).
 
 ## 3. Autorización (el error más común: IDOR)
 
@@ -177,7 +177,7 @@ En Next.js pueden configurarse en `next.config.js` (headers) o en un proxy.
 - No ejecutar nunca el contenido.
 - Servir con `Content-Disposition: attachment` si es descarga.
 - Para RAG, extraer texto y **no** exponer el binario públicamente.
-- Analizar PDFs con cuidado (malware); en un TFG, acepta solo formatos de texto/PDF y documenta el límite.
+- Analizar PDFs con cuidado (malware); documentar el límite.
 
 ## 10. Secretos y configuración
 
@@ -190,7 +190,7 @@ En Next.js pueden configurarse en `next.config.js` (headers) o en un proxy.
 
 ## 11. Privacidad, GDPR y ética OSINT
 
-Este proyecto trata **datos personales** potencialmente sensibles. Aunque sea académico, documenta:
+Si se tratan **datos personales** potencialmente sensibles, documenta:
 
 | Principio | Aplicación |
 |-----------|------------|
@@ -213,7 +213,7 @@ Este proyecto trata **datos personales** potencialmente sensibles. Aunque sea ac
 | **Ley 5/2014** (Seguridad Privada) | Límites de la investigación privada: interés legítimo, necesidad, idoneidad y proporcionalidad. |
 | **Berkeley Protocol** (OHCHR & HRC, 2022) | Dignidad, minimización, prevención de daños y preservación de metadatos en investigaciones digitales de fuentes abiertas. |
 
-> El prototipo es **académico** y no sustituye a una autoridad competente. Aun así, la memoria debe explicar por qué el tratamiento es lícito, proporcionado y limitado a la finalidad del TFG.
+> El prototipo es **académico** y no sustituye a una autoridad competente. La memoria explica por qué el tratamiento es lícito, proporcionado y limitado a la finalidad del TFG.
 
 ### 11.2 Conservación de evidencia y trazabilidad
 
@@ -228,8 +228,6 @@ Este proyecto trata **datos personales** potencialmente sensibles. Aunque sea ac
 **Límite explícito:** el sistema **no verifica** la veracidad de una fuente ni convierte un vínculo en prueba de delito. Registra el dato, su origen y el contexto para que el criminólogo lo evalúe.
 
 **IA:** si usas un LLM externo, informa y pide consentimiento; por defecto, modelo local. **Nunca** envíes datos del caso a un tercero sin control.
-
-> Incluye en la memoria un apartado de **consideraciones éticas y legales**. En criminología se valora especialmente.
 
 ## 12. Logging y auditoría
 

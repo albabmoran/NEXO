@@ -114,10 +114,6 @@ Diseñar y desarrollar una aplicación web que permita al criminólogo **modelar
 - Colaboración en tiempo real (websockets) y app móvil nativa.
 - Entrenamiento de modelos de IA propios.
 
-### 4.2 Principio de alcance
-
-El proyecto se construye **en vertical**: cada fase entrega una funcionalidad completa (base de datos → API → UI). Si el tiempo aprieta, se recorta por la cola (`Could` → `Should`) **nunca por el MVP**.
-
 ## 5. Actores y personas
 
 | Actor | Descripción | Necesidad principal |

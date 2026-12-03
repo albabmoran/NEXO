@@ -2,14 +2,14 @@
 
 > Guía de estudio y referencia. Para cada tecnología: **qué es**, **por qué se usa aquí**, **cómo se usa**, **alternativas**, **errores comunes** y **recursos**.
 >
-> Las versiones son orientativas (dic-2026). Fija siempre las versiones exactas al crear el proyecto (`package.json`, `pyproject.toml`, imágenes Docker).
+> Las versiones son orientativas (dic-2026). Fijar siempre las versiones exactas al crear el proyecto (`package.json`, `pyproject.toml`, imágenes Docker).
 
 ## 0. Stack de un vistazo
 
 | Capa | Tecnología | Rol en NEXO |
 |------|------------|-------------|
 | Lenguaje frontend | **TypeScript** | Tipado estático de todo el modelo y la UI. |
-| UI | **React** | Componentes reutilizables y estado de la interfaz. |
+| UI (_User Interface_)| **React** | Componentes reutilizables y estado de la interfaz. |
 | Framework frontend | **Next.js** | Rutas, layouts, renderizado y build. |
 | Estilos | **CSS** (Tailwind o CSS Modules) | Diseño, accesibilidad y responsive. |
 | Lenguaje backend | **Python 3.12+** | Lógica de negocio, API e IA. |
@@ -257,8 +257,6 @@ La app necesita un diseño claro: formularios, tablas, paneles, grafo, timeline,
 | **Tailwind CSS** | Rápido, consistente, responsive | Markup verboso; curva inicial. |
 | Librería de componentes (shadcn/ui, Radix) | Accesible y rápida | Dependencia de su API. |
 
-**Recomendación pragmática:** **Tailwind CSS + componentes accesibles** (por ejemplo shadcn/ui sobre Radix) para el día a día, y **CSS Modules** si necesitas estilos muy específicos (por ejemplo, el grafo). Si prefieres "buena base de CSS", usa **CSS Modules + variables CSS** y evita frameworks. Lo importante es **elegir una y no mezclar tres**.
-
 ### Conceptos imprescindibles
 - Box model, `flexbox` y `grid`.
 - Variables CSS (`--color-primary`) para temas.
@@ -423,11 +421,11 @@ Django (síncrono con soporte async parcial), Flask (síncrono). FastAPI + async
 ### Qué es
 `assert condición, mensaje` lanza `AssertionError` si la condición es falsa. Es una herramienta de **depuración** y de **invariantes internos**.
 
-### El detalle crítico
+### Detalle crítico
 Python **elimina** los `assert` cuando se ejecuta con optimizaciones (`python -O`). Por tanto:
 
-> ❌ **Nunca** uses `assert` para validar datos de usuario, permisos o reglas de negocio.
-> ✅ **Sí** úsalo en tests y para invariantes que "jamás deberían fallar".
+> **Nunca** uses `assert` para validar datos de usuario, permisos o reglas de negocio.
+> **Sí** úsalo en tests y para invariantes que "jamás deberían fallar".
 
 ### Cómo se usa bien
 ```python
@@ -622,7 +620,7 @@ Memcached (solo caché), RabbitMQ/Celery (colas más serias), o ninguna.
 - **Docker Compose**: define y ejecuta **varios contenedores** (frontend, backend, BD, Redis) como un conjunto, con redes y volúmenes.
 
 ### Por qué en NEXO
-Reproducibilidad total: el tribunal (y tú en otro ordenador) puede levantar el proyecto con un comando. Evita el clásico "en mi máquina funciona".
+Reproducibilidad total, puede levantar el proyecto con un comando.
 
 ### Servicios del proyecto
 ```yaml
@@ -802,9 +800,9 @@ Pregunta/contexto del caso → embedding → búsqueda top-k
 
 | Librería | Ventaja | Inconveniente | ¿Recomendada? |
 |----------|---------|---------------|----------------|
-| **React Flow** (`@xyflow/react`) | React nativo, interactivo, editable, custom nodes/edges | Grafos muy grandes pueden sufrir | ✅ **Sí**, para edición y MVP |
-| **Cytoscape.js** | Muy potente, layouts y algoritmos | API imperativa, integración manual con React | ✅ Alternativa para análisis |
-| **D3.js** | Control total | Mucho código, curva alta | Solo si quieres aprender D3 |
+| **React Flow** (`@xyflow/react`) | React nativo, interactivo, editable, custom nodes/edges | Grafos muy grandes pueden sufrir | **Sí**, para edición y MVP |
+| **Cytoscape.js** | Muy potente, layouts y algoritmos | API imperativa, integración manual con React | Alternativa para análisis |
+| **D3.js** | Control total | Mucho código, curva alta | No |
 | **vis-network** | Sencillo, force-directed | Menos "React", estilos limitados | Prototipos |
 | **Sigma.js** | Rendimiento con miles de nodos | WebGL, más complejo | Escala grande |
 
@@ -850,9 +848,9 @@ export function GraphView() {
 | Tipo de relación | Etiqueta de la arista. |
 
 ### Consejos
-- Con muchos nodos, agrupa o filtra antes de renderizar.
-- Guarda posiciones si el usuario reorganiza el grafo (campo `position` en BD o `localStorage`).
-- Ofrece un botón "recalcular layout".
+- Con muchos nodos, agrupar o filtrar antes de renderizar.
+- Guardar posiciones si el usuario reorganiza el grafo (campo `position` en BD o `localStorage`).
+- Ofrecer un botón "recalcular layout".
 
 ---
 
@@ -874,7 +872,7 @@ export function GraphView() {
 | **D3** | Control total | Más trabajo |
 | **Custom** (lista + eje) | Ligero, control total | Menos "features" |
 
-**Recomendación:** para el MVP, una **lista cronológica agrupada por fecha** con un eje visual simple (o `vis-timeline` si necesitas zoom). No sobre-ingenierices: el valor está en ver la secuencia y la fuente.
+**Recomendación:** para el MVP, una **lista cronológica agrupada por fecha** con un eje visual simple (o `vis-timeline` si necesitas zoom).
 
 ---
 
@@ -891,7 +889,7 @@ export function GraphView() {
 | **Playwright/Puppeteer** (servidor) | Renderiza la web real | Más pesado |
 | **ReportLab** (servidor) | Control total | Verboso |
 
-**Recomendación:** genera un **informe HTML** en el backend con Jinja2 y conviértelo con **WeasyPrint**; para el grafo, exporta la vista como **imagen** (`html-to-image` en el cliente) y insértala. Alternativa rápida para el MVP: **print CSS**.
+**Recomendación:** genera un **informe HTML** en el backend con Jinja2 y conviértelo con **WeasyPrint**; para el grafo, exporta la vista como **imagen** (`html-to-image` en el cliente) e insértala. Alternativa rápida para el MVP: **print CSS**.
 
 ### Contenido del informe
 1. Portada (caso, autor, fecha).
@@ -979,7 +977,7 @@ jobs:
 
 ## 19. Tabla de dependencias de referencia
 
-> Ajusta a las versiones estables del momento de crear el proyecto.
+> Ajustar a las versiones estables del momento de crear el proyecto.
 
 ### Backend (`pyproject.toml`)
 | Paquete | Uso |
@@ -1015,15 +1013,7 @@ jobs:
 
 ---
 
-## 20. Criterios para elegir (y no sobre-ingeniería)
-
-1. **¿Resuelve el problema con el mínimo coste?** Si `print CSS` basta para el PDF, no montes un servicio de renderizado.
-2. **¿Lo entiendes y lo puedes mantener tú solo?** Es un TFG: prioriza claridad sobre "lo último".
-3. **¿Añade una dependencia que puedes justificar en la memoria?** Cada tecnología debe tener un "por qué".
-4. **¿Es reversible?** Empieza simple; si necesitas Redis o un vector DB dedicado, añádelo después.
-5. **¿Cabe en el planning?** Una tecnología nueva = tiempo de aprendizaje. Mide el riesgo.
-
-**Decisiones ya tomadas y su justificación**
+## 20. Decisiones de producción y su justificación
 
 | Decisión | Motivo |
 |----------|--------|

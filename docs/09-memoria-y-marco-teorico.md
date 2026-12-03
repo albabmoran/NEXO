@@ -1,6 +1,6 @@
 # Memoria, marco teórico y caso ficticio
 
-> Este documento traduce la propuesta del `.docx` ("TFG Crimi Alba Ben Amed") a la documentación del proyecto: estructura de la memoria, fundamentos teóricos, comparativa de herramientas, marco legal/ético y diseño del caso ficticio de validación.
+> Este documento resume la propuesta del borrador y la traduce a la documentación del proyecto: estructura de la memoria, fundamentos teóricos, comparativa de herramientas, marco legal/ético y diseño del caso ficticio de validación.
 
 ## 1. Datos académicos
 
@@ -31,32 +31,7 @@ La memoria sigue la estructura del `.docx`. Las páginas son **orientativas** y 
 | Referencias | — | APA 7. |
 | Anexos | — | Capturas, modelo de datos, guion de demo, tablas auxiliares. |
 
-### Reparto interno del capítulo teórico
-
-| Sección | Págs. |
-|---------|-------|
-| Fuentes abiertas e inteligencia (OSINT) | 1,25 |
-| Aplicación de fuentes abiertas a la investigación criminal | 1 |
-| Retos del uso de información de fuentes abiertas | 1,25 |
-| Análisis de vínculos y representación de la información | 1,5 |
-| Herramientas existentes | 1,25 |
-| Consideraciones éticas y legales | 1 |
-| Síntesis y fundamentos de la propuesta | 0,75 |
-
-### Reparto interno de la propuesta de modelo
-
-| Sección | Págs. |
-|---------|-------|
-| Requisitos y principios | 0,75 |
-| Modelo de información | 0,75 |
-| Entidades | 0,75 |
-| Relaciones | 0,75 |
-| Fuentes, evidencias y trazabilidad | 1 |
-| Dimensión temporal | 0,5 |
-| Representación mediante grafos | 0,75 |
-| Flujo de trabajo propuesto | 0,75 |
-
-## 3. Marco teórico (resumen para redactar)
+## 3. Marco teórico
 
 ### 3.1 OSINT: información vs. inteligencia
 
@@ -137,7 +112,7 @@ Cuatro componentes (Atkin, 2011):
 
 ## 5. Caso ficticio de validación
 
-El `.docx` exige aplicar el prototipo a un **caso ficticio**. Debe ser verosímil, acotado y no basado en personas reales.
+Se aplica el prototipo a un **caso ficticio**. Debe ser verosímil, acotado y no basado en personas reales.
 
 ### 5.1 Diseño del caso
 
@@ -165,8 +140,6 @@ El `.docx` exige aplicar el prototipo a un **caso ficticio**. Debe ser verosími
 
 ## 6. Bibliografía inicial (APA 7)
 
-> Verifica y completa cada referencia en Zotero antes de la entrega. Esta lista parte de las citas del `.docx`.
-
 - Atkin, P. (2011). *Criminal intelligence manual for analysts*. United Nations Office on Drugs and Crime.
 - Berlusconi, G., Calderoni, F., Parolini, N., Verani, M., & Piccardi, C. (2016). Link analysis for criminal networks. *Journal of Criminal Justice*.
 - Harper, W. R., & Harris, D. H. (1975). The analysis of criminal intelligence. *Human Factors*.
@@ -184,18 +157,3 @@ El `.docx` exige aplicar el prototipo a un **caso ficticio**. Debe ser verosími
 - Ley Orgánica 3/2018 (LOPDGDD).
 - Ley Orgánica 7/2021.
 - Ley 5/2014, de Seguridad Privada.
-
-## 7. Cómo escribir la memoria en paralelo
-
-| Semana | Escribe… | Apóyate en… |
-|--------|----------|-------------|
-| 1–2 | Introducción y resumen | `docs/00`, `docs/01` |
-| 2–4 | Estado de la cuestión (OSINT, retos, link analysis) | este documento §3.1–3.4 |
-| 4–5 | Herramientas y ética/legal | §3.5–3.6 |
-| 5–6 | Metodología y propuesta de modelo | §4, `docs/04` |
-| 7–9 | Desarrollo del prototipo | `docs/03`, `docs/05`, `docs/06` |
-| 10–11 | Caso ficticio | §5 + capturas reales |
-| 11–12 | Discusión y conclusiones | resultados y límites |
-| 12 | Revisión, referencias y anexos | Zotero + checklist |
-
-> Regla: **cada fase del código genera una sección de la memoria**. No dejes la redacción para el final.

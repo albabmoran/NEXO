@@ -4,13 +4,13 @@
 
 ## 1. Principios rectores
 
-1. **Walking skeleton primero.** Antes de features, ten el esqueleto completo funcionando: frontend → API → BD → Docker. Un "hola mundo" de punta a punta vale más que 20 pantallas sin conectar.
-2. **Rebanadas verticales.** Cada fase entrega una funcionalidad completa (tabla → endpoint → UI → test). Nada de "todo el backend y luego todo el frontend".
+1. **Walking skeleton primero.** Antes de features, tener el esqueleto completo funcionando: frontend → API → BD → Docker. Un "hola mundo" de punta a punta vale más que 20 pantallas sin conectar.
+2. **Rebanadas verticales.** Cada fase entregar una funcionalidad completa (tabla → endpoint → UI → test). Nada de "todo el backend y luego todo el frontend".
 3. **MVP antes que perfección.** Primero que funcione, luego que sea bonito, luego que sea óptimo.
 4. **Riesgo primero.** Las incógnitas (RAG, grafo, PDF) se atacan pronto, no al final.
 5. **Una sola fuente de verdad.** La BD y la API mandan; el frontend no inventa reglas de negocio.
 6. **Todo reproducible.** Si no se levanta con `docker compose up`, no está terminado.
-7. **Documenta mientras construyes.** La memoria del TFG se escribe en paralelo, no en los últimos tres días.
+7. **Documenta mientras construyes.** escribir la memoria en paralelo, no en los últimos tres días.
 
 ## 2. Arquitectura general
 
@@ -33,7 +33,7 @@ flowchart LR
 ## 3. Estructura del repositorio (monorepo)
 
 ```text
-tfg/
+nexo/
 ├── README.md
 ├── project-spec.json
 ├── docs/                     # esta documentación
@@ -73,7 +73,7 @@ tfg/
 └── scripts/                  # seed, backups, utilidades
 ```
 
-> **Monorepo vs repos separados:** para un TFG, monorepo. Todo junto, un `docker compose up`, una entrega.
+> **Monorepo vs repos separados:** para el TFG, monorepo. Todo junto, un `docker compose up`, una entrega.
 
 ## 4. Arquitectura del backend (capas)
 
@@ -95,7 +95,7 @@ flowchart TB
 | **Repositories** | Consultas y persistencia. | Decidir permisos. |
 | **Models** | Mapeo ORM. | Lógica de negocio. |
 
-Esta separación es **pragmática**, no dogmática. Si un CRUD trivial no necesita repository, no lo crees solo por cumplir la tabla. La regla: **cuando la lógica se complica, baja de capa**.
+Esta separación es **pragmática**, no dogmática. Si un CRUD trivial no necesita repository, no se crea solo por cumplir la tabla. La regla: **cuando la lógica se complica, baja de capa**.
 
 ## 5. Arquitectura del frontend
 
@@ -130,7 +130,7 @@ src/
 ### Convenciones
 
 - Base: `/api/v1`.
-- JSON en `camelCase` (el backend puede serializar con alias) o `snake_case` consistente. **Elige uno.** Aquí: **`snake_case` en JSON** (coincide con Pydantic/DB) y `camelCase` solo en TS si lo mapeas.
+- JSON en `camelCase` (el backend puede serializar con alias) o `snake_case` consistente. **Eligir uno.**: **`snake_case` en JSON** (coincide con Pydantic/DB) y `camelCase` solo en TS si lo mapeas.
 - Errores uniformes:
 ```json
 { "detail": "Mensaje legible", "code": "CASE_NOT_FOUND" }
@@ -167,7 +167,7 @@ src/
 | POST | `/cases/{case_id}/export/pdf` | Generar informe PDF. |
 | GET | `/health` | Estado del servicio. |
 
-> Todos los recursos de un caso deben verificar que el caso pertenece al usuario autenticado. **Nunca** confíes en el `case_id` de la URL sin comprobar propiedad.
+> Todos los recursos de un caso deben verificar que el caso pertenece al usuario autenticado. **Nunca** confiar en el `case_id` de la URL sin comprobar propiedad.
 
 ### Formato del grafo
 
@@ -246,49 +246,17 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 ## 9. Despliegue
 
-### Opción A — Local (recomendada para el TFG)
-`docker compose up --build`. Todo en la máquina. Es lo que se enseña en la defensa.
+### Opción A — Local (para el TFG)
+`docker compose up --build`. Todo en la máquina. Lo que se enseña en la defensa.
 
 ### Opción B — Servidor / cloud (opcional)
 - VPS con Docker, o PaaS (Render, Railway, Fly.io).
 - Frontend en Vercel (encaja con Next.js), backend + BD en un servicio.
 - HTTPS obligatorio, secretos en el panel del proveedor.
 
-**Consejo:** no despliegues en cloud hasta que el MVP funcione en local. El despliegue es una fuente de distracción y de problemas que no aportan nota.
+**Consejo:** no desplegar en cloud hasta que el MVP funcione en local.
 
-## 10. Cómo abordar un proyecto de este tamaño (método real)
-
-### 10.1 El orden correcto
-
-1. **Entender y acotar** (1 semana): requisitos, alcance, modelo de datos en papel.
-2. **Esqueleto vertical** (3–4 días): login de mentira → endpoint → BD → UI. Docker funcionando.
-3. **Modelo + CRUD** (2–3 semanas): casos, entidades, relaciones, fuentes, auth real.
-4. **Visualización** (2 semanas): grafo y timeline.
-5. **Validación y entrega** (1–2 semanas): caso ficticio, PDF y, si da tiempo, RAG.
-6. **Pulido y cierre** (1 semana): tests, seguridad, memoria y demo.
-
-> El diseño del **caso ficticio** no es un extra: es el instrumento de validación del TFG. Conviene esbozarlo desde la fase de modelo de datos (ver [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md)).
-
-### 10.2 Reglas de supervivencia
-
-- **Timeboxing:** si una tarea se desvía > 2 días, simplifica o cambia de enfoque. Anótalo como decisión.
-- **No empieces dos features a la vez.** Termina una, testéala, commitéala.
-- **Commits pequeños y frecuentes.** Un commit que funciona es tu red de seguridad.
-- **La demo manda.** Si algo no se puede enseñar en 5 minutos, no es prioritario.
-- **Escribe la memoria en paralelo:** cada fase → sección de la memoria.
-- **Pide revisión** a tu tutor en hitos, no al final.
-- **Ten siempre una versión "entregable".** Aunque sea incompleta, `main` debe funcionar.
-
-### 10.3 Estrategia de pruebas realista
-
-No intentes 100% de cobertura. Prioriza:
-1. **Auth y permisos** (si falla, es grave).
-2. **Validación del modelo** (dirección, intensidad, entidades del mismo caso).
-3. **Flujo E2E principal** (login → caso → entidades → relación → grafo → PDF).
-4. **Caso ficticio** (que se pueda cargar y representar sin pasos manuales frágiles).
-5. **RAG** (que no rompa si el LLM no está disponible).
-
-## 11. Riesgos y mitigaciones
+## 10. Riesgos y mitigaciones
 
 | Riesgo | Prob. | Impacto | Mitigación |
 |--------|-------|---------|------------|
@@ -302,7 +270,7 @@ No intentes 100% de cobertura. Prioriza:
 | Pérdida de trabajo | Baja | Alto | Git + push remoto diario + backup de BD. |
 | Cambios de alcance ("y si añado…") | Alta | Alto | Lista MoSCoW congelada; nuevas ideas → backlog, no al MVP. |
 
-## 12. Decisiones de arquitectura (ADR resumidos)
+## 11. Decisiones de arquitectura (ADR resumidos)
 
 | ADR | Decisión | Justificación |
 |-----|----------|---------------|
@@ -314,4 +282,4 @@ No intentes 100% de cobertura. Prioriza:
 | ADR-06 | Docker Compose | Reproducibilidad y defensa. |
 | ADR-07 | Redis opcional | Evitar complejidad prematura. |
 
-> Documenta estas decisiones en la memoria: los tribunales valoran que justifiques **por qué**, no solo el **qué**.
+> Documentar decisiones en la memoria: justificar **por qué**, no solo el **qué**.

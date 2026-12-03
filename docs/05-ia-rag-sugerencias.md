@@ -1,17 +1,17 @@
 # IA / RAG y sugerencias
 
-> Este documento define **cómo la IA ayuda sin decidir**. La regla de oro: **el sistema sugiere, el criminólogo valida.**
+> Este documento define **cómo la IA ayuda sin decidir**. **El sistema sugiere, el criminólogo valida.**
 
 ## 0. Encaje con el planteamiento del TFG
 
-La propuesta del TFG (`TFG Crimi Alba Ben Amed.docx`) sitúa el prototipo como una herramienta que **organiza, consulta y visualiza información previamente incorporada**. No automatiza la búsqueda en Internet, no verifica la veracidad de las fuentes y **no infiere vínculos ocultos ni responsabilidad penal**. Por eso:
+El prototipo se sitúa como una herramienta que **organiza, consulta y visualiza información previamente incorporada**. No automatiza la búsqueda en Internet, no verifica la veracidad de las fuentes y **no infiere vínculos ocultos ni responsabilidad penal**. Por eso:
 
 - El **núcleo del TFG** es el modelo de entidades/relaciones, el grafo, la línea temporal, la procedencia y el PDF.
 - El **RAG es opcional**: una ayuda para proponer relaciones a partir del contexto subido, no un requisito del producto mínimo.
 - Si se implementa, se presenta como **asistencia con revisión humana**, nunca como descubrimiento automático de conexiones.
 - La validación científica se hace con un **caso ficticio** (ver [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md)), no con un benchmark de IA.
 
-> En la memoria, el RAG debe aparecer como **línea de apoyo o trabajo futuro** si no llega a implementarse por completo. Es perfectamente defendible: el valor está en el modelo y en la representación, no en el LLM.
+> El valor está en el modelo y en la representación, no en el LLM.
 
 ## 1. Objetivo
 
@@ -280,7 +280,7 @@ Esto convierte la IA en un **ciudadano de primera clase auditable**: se puede de
 | Sesgo | Mostrar confianza y evidencia; el humano decide. |
 | Reproducibilidad | Guardar modelo, versión, prompt y parámetros usados. |
 
-> En la memoria, dedica un apartado a **límites éticos de la IA** y a la **trazabilidad**. Es un punto que suele valorarse mucho en TFG de criminología.
+> Dedicar un apartado a **límites éticos de la IA** y a la **trazabilidad**.
 
 ## 9. Evaluación
 
@@ -294,7 +294,7 @@ Métricas sencillas y honestas:
 | **Latencia** | Tiempo medio de generar sugerencias. |
 | **Fallos** | % de salidas inválidas descartadas. |
 
-Crea un **caso de evaluación** con relaciones "verdad" y mide. No necesitas un benchmark académico; necesitas demostrar que funciona y reconocer sus límites.
+Crear un **caso de evaluación** con relaciones "verdad" y medir. No necesitas un benchmark académico; necesitas demostrar que funciona y reconocer sus límites.
 
 ## 10. Plan de implementación (opcional, para el planning)
 
@@ -312,8 +312,6 @@ Crea un **caso de evaluación** con relaciones "verdad" y mide. No necesitas un 
 - **Sin embeddings:** ofrecer búsqueda por texto (`pg_trgm`/`ILIKE`) sobre el contexto.
 - **Sin documentos:** deshabilitar el botón de sugerencias con un tooltip explicativo.
 - **Sin tiempo para RAG:** declararlo como **trabajo futuro** en la memoria y centrar F5 en el caso ficticio y el PDF.
-
-Esto garantiza que el TFG **siempre** se pueda demostrar.
 
 ## 12. Checklist RAG
 

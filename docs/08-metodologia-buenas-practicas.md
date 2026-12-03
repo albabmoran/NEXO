@@ -1,7 +1,5 @@
 # Metodología y buenas prácticas
 
-> Cómo trabajar día a día para llegar al 15 de febrero sin caos: Git, calidad, tests, estudio y entrega.
-
 ## 1. Flujo de trabajo con Git
 
 ### Ramas
@@ -13,7 +11,7 @@
 | `fix/*` | Corrección (`fix/login-redirect`). |
 | `docs/*` | Documentación. |
 
-Para un TFG individual puedes trabajar en `main` con commits pequeños, pero **usa ramas para features grandes**. Te obliga a pensar en PRs (aunque seas tú) y deja historial limpio.
+Se puede trabajar en `main` con commits pequeños, pero **usa ramas para features grandes**. Te obliga a pensar en PRs y deja historial limpio.
 
 ### Commits (Conventional Commits)
 
@@ -27,8 +25,7 @@ chore(docker): add healthcheck to db service
 ```
 
 - Un commit = un cambio coherente.
-- Mensaje en imperativo, en inglés o español (elige uno).
-- **Commitea al terminar algo que funciona**, no al final del día.
+- **Commit por cada cosa que funcione**
 
 ### `.gitignore` mínimo
 
@@ -63,10 +60,6 @@ backups/
 .idea/
 .DS_Store
 ```
-
-### Regla de oro
-
-> Si no está en Git, no existe. Haz `push` **a diario**.
 
 ## 2. Calidad de código
 
@@ -151,24 +144,14 @@ npm test            # Vitest
 npx playwright test # E2E
 ```
 
-> No persigas el 100 %. Persigue que **lo crítico** esté cubierto y que puedas refactorizar sin miedo.
-
 ## 4. Documentación
 
 - **README raíz:** visión general (panorámica).
 - **`docs/`:** documentación técnica (esta carpeta).
 - **Swagger (`/docs`):** contrato de la API.
-- **Memoria:** se escribe **en paralelo**, una sección por fase. La estructura y el reparto de páginas están en [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md).
+- **Memoria:** escribir en paralelo. La estructura y el reparto de páginas están en [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md).
 - **Decisiones (ADR):** por qué elegiste X, con fecha.
 - **Referencias:** gestor bibliográfico (**Zotero** recomendado) y estilo **APA 7**. Empieza a meter referencias desde el primer día.
-
-Consejo: al terminar cada fase, escribe 1–2 párrafos en la memoria con:
-- Qué se hizo.
-- Qué problemas surgieron.
-- Qué decisiones se tomaron.
-- Qué queda pendiente.
-
-Eso te ahorra semanas al final.
 
 ### 4.1 Correspondencia fase → capítulo
 
@@ -178,8 +161,6 @@ Eso te ahorra semanas al final.
 | F2–F4 | Desarrollo del prototipo |
 | F5 | Aplicación al caso ficticio |
 | F6 | Discusión y conclusiones |
-
-> No redactes la memoria como un diario: redacta por capítulos y ve rellenándolos. El código y la memoria deben contar la misma historia.
 
 ## 5. Plan de estudio (qué aprender y cuándo)
 
@@ -194,8 +175,6 @@ Eso te ahorra semanas al final.
 | 8–9 | PostgreSQL + pgvector + embeddings | pgvector README |
 | 9–10 | RAG + prompting + Ollama | Guías de RAG |
 | 10–11 | PDF (print CSS / WeasyPrint) + tests E2E | Docs Playwright |
-
-**Regla:** estudia **lo justo para la fase actual**, no todo de golpe. Aprender sobre la marcha es parte del TFG; documenta lo aprendido.
 
 ## 6. Rutina diaria/semanal
 
@@ -214,15 +193,7 @@ Eso te ahorra semanas al final.
 - **Viernes:** tests, demo interna, cierre de semana.
 - **Fin de semana:** descanso o estudio ligero.
 
-## 7. Gestión del tiempo y del alcance
-
-- **Timebox** por tarea: si supera el doble de lo estimado, para y replantea.
-- **Regla del 80 %:** una feature al 80 % bien hecha vale más que tres al 40 %.
-- **Di no a nuevas ideas** durante el MVP: apúntalas en `backlog.md`.
-- **Protege el sueño:** un TFG no se saca con noches sin dormir; se saca con constancia.
-- **Si te bloqueas > 2 h:** pide ayuda, busca otra fuente o cambia de tarea.
-
-## 8. Recursos recomendados
+## 7. Recursos
 
 ### Documentación oficial (prioridad)
 
@@ -248,15 +219,13 @@ Eso te ahorra semanas al final.
 - OWASP Top 10 — <https://owasp.org/Top10/>
 - OWASP Cheat Sheet Series — <https://cheatsheetseries.owasp.org/>
 
-### Criminología / OSINT (para la memoria)
+### Criminología / OSINT
 
 - Documentación y guías de OSINT ético y fuentes abiertas.
 - Legislación aplicable (GDPR/LOPDGDD) y principios de minimización.
 - Bibliografía sobre análisis de redes (social network analysis).
 
-> Cita siempre las fuentes en la memoria. Un TFG se sostiene en referencias.
-
-## 9. Entregables y checklist de TFG
+## 8. Entregables y checklist de TFG
 
 ### Antes de la entrega
 
@@ -271,7 +240,7 @@ Eso te ahorra semanas al final.
 - [ ] Demo ensayada (5–10 min).
 - [ ] Backup del repositorio y de la BD.
 
-### Estructura de la memoria (según el `.docx`)
+### Estructura de la memoria
 
 1. Resumen / Abstract.
 2. Introducción.
@@ -286,43 +255,3 @@ Eso te ahorra semanas al final.
 11. Anexos.
 
 > El reparto de páginas y el contenido de cada sección están detallados en [`09-memoria-y-marco-teorico.md`](09-memoria-y-marco-teorico.md).
-
-## 10. Cómo pedir ayuda (a tu tutor o a un agente)
-
-Un buen mensaje incluye:
-
-- **Contexto:** qué intentas y por qué.
-- **Qué esperabas** y **qué ocurre**.
-- **Comandos/errores exactos** (texto, no captura borrosa).
-- **Qué has probado**.
-- **Fragmento mínimo** de código relevante.
-
-Ejemplo:
-```text
-Contexto: FastAPI + SQLAlchemy async, PostgreSQL en Docker.
-Esperaba: que POST /cases/{id}/entities cree una entidad.
-Ocurre: 500 con "MissingGreenlet".
-Probado: revisar la sesión y el commit.
-Código:
-  ...
-```
-
-## 11. Anti-patrones a evitar
-
-| Anti-patrón | Por qué duele |
-|-------------|---------------|
-| "Ya lo arreglaré al final" | La deuda se acumula y explota en la entrega. |
-| Reescribir todo a mitad | Pierdes tiempo y motivación. |
-| Copiar código sin entender | No lo puedes defender ni mantener. |
-| Sobre-ingeniería (microservicios, k8s) | No aporta nota y consume semanas. |
-| Ignorar los tests | Cada cambio rompe algo distinto. |
-| Documentar al final | No te acordarás de las decisiones. |
-| Trabajar sin commitear | Un error borra días de trabajo. |
-| Compararte con proyectos enormes | Tu TFG es acotado; hazlo bien, no grande. |
-
-## 12. Mentalidad
-
-- **Hecho > perfecto.** Un MVP sólido y bien documentado puntúa más que una idea ambiciosa a medias.
-- **Documenta el camino**, no solo el resultado: los problemas y decisiones son parte del TFG.
-- **Cuida la demo:** es lo que el tribunal recuerda.
-- **Descansa:** la constancia gana a los atracones.
