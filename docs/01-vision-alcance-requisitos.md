@@ -54,8 +54,8 @@ Diseñar y desarrollar una aplicación web que permita al criminólogo **modelar
 
 ### 3.2 Objetivos específicos
 
-| ID | Objetivo |
-|----|----------|
+|  ID  | Objetivo |
+|------|----------|
 | OE-1 | Definir un modelo de datos que represente entidades, relaciones, direccionalidad, intensidad, fuentes y eventos temporales. |
 | OE-2 | Implementar una API segura (autenticación, validación y control de acceso) para gestionar casos, entidades, relaciones y fuentes. |
 | OE-3 | Construir una interfaz que permita crear y editar el modelo sin fricción. |
@@ -137,8 +137,8 @@ flowchart LR
   A --> UC8[Exportar PDF]
 ```
 
-| ID | Caso de uso | Resultado |
-|----|-------------|-----------|
+|  ID  | Caso de uso | Resultado |
+|------|-------------|-----------|
 | CU-01 | Autenticarse | Acceso seguro al espacio de trabajo. |
 | CU-02 | Gestionar caso | Un contenedor de todo el análisis. |
 | CU-03 | Gestionar entidades | Nodos del grafo con tipo, atributos y fuente. |
@@ -151,8 +151,8 @@ flowchart LR
 
 ## 7. Requisitos funcionales
 
-| ID | Requisito | Prioridad |
-|----|-----------|-----------|
+|  ID  | Requisito | Prioridad |
+|------|-----------|-----------|
 | FR-01 | El sistema permite registrarse con email y contraseña. | Must |
 | FR-02 | El sistema permite iniciar y cerrar sesión de forma segura. | Must |
 | FR-03 | El usuario puede crear, listar, abrir, editar y eliminar casos. | Must |

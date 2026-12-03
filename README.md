@@ -10,7 +10,7 @@
 
 # NEXO — Herramienta de apoyo al análisis OSINT en criminología
 
-> **La red del caso, en una sola pantalla.** NEXO es una aplicación web que ayuda al criminólogo a transformar información dispersa de fuentes abiertas (OSINT) en un modelo estructurado de **entidades, relaciones, dirección e intensidad**, con **grafo interactivo**, **línea temporal**, **trazabilidad de cada fuente** y **exportación a PDF**. La IA **sugiere** relaciones; el criminólogo **decide**.
+> NEXO es una aplicación web que ayuda al criminólogo a transformar información dispersa de fuentes abiertas (OSINT) en un modelo estructurado de **entidades, relaciones, dirección e intensidad**, con **grafo interactivo**, **línea temporal**, **trazabilidad de cada fuente** y **exportación a PDF**. La IA **sugiere** relaciones; el criminólogo **decide**.
 
 | Dato académico | Valor |
 | --- | --- |
