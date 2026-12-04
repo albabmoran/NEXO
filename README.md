@@ -5,7 +5,7 @@
   <img alt="DB: PostgreSQL + pgvector" src="https://img.shields.io/badge/db-PostgreSQL%20%2B%20pgvector-336791?style=flat-square">
   <img alt="IA: RAG opcional + LLM" src="https://img.shields.io/badge/ia-RAG%20opcional-6E4AFF?style=flat-square">
   <img alt="Deploy: Docker Compose" src="https://img.shields.io/badge/deploy-Docker%20Compose-2496ED?style=flat-square">
-  <img alt="Entrega: 12 marzo 2027" src="https://img.shields.io/badge/entrega-15%20feb%202027-2E7D32?style=flat-square">
+  <img alt="Entrega: 12 marzo 2027" src="https://img.shields.io/badge/entrega-12%20marzo%202027-2E7D32?style=flat-square">
 </p>
 
 # NEXO — Herramienta de apoyo al análisis OSINT en criminología
