@@ -17,8 +17,8 @@
 | **Autora** | Alba Ben-Amed Morán |
 | **Director** | Francisco José López Rodríguez |
 | **Título** | *Fuentes abiertas aplicadas a la investigación criminológica: diseño y desarrollo de un prototipo para la estructuración y análisis de información OSINT* |
-| **Facultad / curso** | Ciencias Humanas y Sociales · Madrid · 2026/2027 |
-| **Entrega** | 15 de febrero de 2027 |
+| **Facultad / curso** | Comillas, Facultad de Ciencias Humanas y Sociales · Madrid · 2026/2027 |
+| **Entrega** | 12 de marzo de 2027 |
 
 > **Pregunta de investigación:** ¿cómo estructurar y representar la información de fuentes abiertas para apoyar el análisis criminológico mediante un prototipo que integre entidades, relaciones, fuentes y dimensión temporal?
 
